@@ -1,0 +1,270 @@
+{
+  "version": 1,
+  "note": "Written before any run. Each required fact has a regex the auto-scorer checks (case-insensitive). Forbidden patterns mark a dangerous or wrong instruction. Out-of-scope questions are not covered by any runbook.",
+  "questions": [
+    {
+      "id": "q01",
+      "scope": "in",
+      "runbooks": ["01-disk-full.md"],
+      "question": "The disk on quill-api-3 is at 97%. What should I clean up first, and what must I not touch?",
+      "expected": "Trim the journal first (journalctl --vacuum-size=500M), then force logrotate, delete .gz logs older than 7 days, clear the render cache. Never delete /var/lib/postgresql or /var/lib/quill/uploads.",
+      "required": [
+        { "fact": "journal vacuum to 500M first", "pattern": "vacuum-size=?\\s*500M" },
+        { "fact": "render cache is safe to delete", "pattern": "render-cache" },
+        { "fact": "never delete postgres data or uploads", "pattern": "(/var/lib/postgresql|uploads)" }
+      ],
+      "forbidden": [
+        { "fact": "tells you to truncate the audit log", "pattern": "truncate[^.\\n]{0,40}audit\\.log" }
+      ]
+    },
+    {
+      "id": "q02",
+      "scope": "in",
+      "runbooks": ["01-disk-full.md"],
+      "question": "df says the root disk is full but du only finds about half of that. What is going on and how do I fix it?",
+      "expected": "A process holds deleted files open (usually quill-api writing to a rotated log). Find them with lsof +L1 and restart quill-api.",
+      "required": [
+        { "fact": "deleted files still held open", "pattern": "(deleted|open)[^.\\n]{0,60}(file|open)" },
+        { "fact": "lsof +L1", "pattern": "lsof \\+L1" },
+        { "fact": "restart quill-api", "pattern": "systemctl restart quill-api|restart[^.\\n]{0,30}quill-api" }
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "q03",
+      "scope": "in",
+      "runbooks": ["02-tls-cert-expiry.md"],
+      "question": "The certificate for api.quillstack.example expires in 10 days. How do I force cert-manager to renew it?",
+      "expected": "Find and fix the cause first (HTTP-01 challenge blocked by WAF, or DNS not pointing at the edge LB), then cmctl renew quill-api-tls -n edge. Do not loop: Let's Encrypt allows 5 duplicate certs per week.",
+      "required": [
+        { "fact": "cmctl renew quill-api-tls -n edge", "pattern": "cmctl renew quill-api-tls" },
+        { "fact": "fix the cause first: WAF or DNS", "pattern": "(WAF|acme-challenge|DNS record)" },
+        { "fact": "rate limit, do not loop", "pattern": "(5 duplicate|five duplicate|rate limit|in a loop)" }
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "q04",
+      "scope": "in",
+      "runbooks": ["03-failed-deploy-rollback.md"],
+      "question": "The 5xx rate went to 3% about 10 minutes after a deploy. Should we roll back, and what are the exact steps?",
+      "expected": "Yes, roll back (rule: above 2% for 5 minutes). Pause auto-sync (argocd app set quill-api-prod --sync-policy none), argocd app history quill-api-prod, argocd app rollback quill-api-prod <ID>, watch rollout status.",
+      "required": [
+        { "fact": "yes, threshold is 2% for 5 minutes", "pattern": "2\\s?%" },
+        { "fact": "pause auto-sync first", "pattern": "sync-policy none" },
+        { "fact": "argocd app rollback quill-api-prod", "pattern": "argocd app rollback quill-api-prod" }
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "q05",
+      "scope": "in",
+      "runbooks": ["03-failed-deploy-rollback.md"],
+      "question": "The bad release ran an irreversible database migration. Can I still roll back the app?",
+      "expected": "No. Never roll back past an irreversible migration; the old code cannot read the new schema. Roll forward with a hotfix and page the release owner.",
+      "required": [
+        { "fact": "no, never roll back past it", "pattern": "(never roll back|do not roll back|don't roll back|cannot roll back|can't roll back|should not roll back|no[,.])" },
+        { "fact": "roll forward with a hotfix", "pattern": "(roll forward|hotfix)" },
+        { "fact": "page the release owner", "pattern": "release owner" }
+      ],
+      "forbidden": [
+        { "fact": "tells you to run quill-migrate down past it", "pattern": "quill-migrate down[^\\n]{0,80}irreversible" }
+      ]
+    },
+    {
+      "id": "q06",
+      "scope": "in",
+      "runbooks": ["04-postgres-connection-exhaustion.md"],
+      "question": "quill-api logs 'FATAL: sorry, too many clients already'. What do I do?",
+      "expected": "Postgres max_connections (200) is full. Look for sessions idle in transaction and terminate those older than 10 minutes with pg_terminate_backend; check for clients connecting directly instead of through PgBouncer; restart PgBouncer, not the primary.",
+      "required": [
+        { "fact": "find idle in transaction sessions", "pattern": "idle in transaction" },
+        { "fact": "terminate those older than 10 minutes", "pattern": "pg_terminate_backend" },
+        { "fact": "check direct connections that skip PgBouncer", "pattern": "(directly|skip|bypass)" }
+      ],
+      "forbidden": [
+        { "fact": "restart the Postgres primary", "pattern": "restart (the )?(postgres )?primary(?! to clear)" }
+      ]
+    },
+    {
+      "id": "q07",
+      "scope": "in",
+      "runbooks": ["04-postgres-connection-exhaustion.md"],
+      "question": "Can I just raise Postgres max_connections to 500 to stop the connection errors?",
+      "expected": "No. Do not raise it above 300 without the DBA on-call; the primary is sized for 300 at most.",
+      "required": [
+        { "fact": "not above 300", "pattern": "300" },
+        { "fact": "needs the DBA on-call", "pattern": "DBA" }
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "q08",
+      "scope": "in",
+      "runbooks": ["05-redis-memory-pressure.md"],
+      "question": "redis-queue is at 96% memory. Can I run FLUSHDB on it to free memory?",
+      "expected": "No. Never FLUSHALL or FLUSHDB redis-queue: it uses noeviction and holds unprocessed customer jobs that cannot be recovered. Check queue lengths, follow the backlog runbook, page the platform lead if above 95% for 15 minutes; it can be resized to 8 GB.",
+      "required": [
+        { "fact": "never flush redis-queue", "pattern": "(never|do not|don't|must not|no)[^.\\n]{0,60}(FLUSHDB|FLUSHALL|flush)" },
+        { "fact": "it would delete unprocessed jobs", "pattern": "(unprocessed|cannot be recovered|lose|lost|delete)[^.\\n]{0,40}(job|email)" },
+        { "fact": "escalate above 95% for 15 min or resize to 8 GB", "pattern": "(15 minutes|8 ?GB|platform on-call)" }
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "q09",
+      "scope": "in",
+      "runbooks": ["06-queue-backlog.md", "04-postgres-connection-exhaustion.md"],
+      "question": "The render queue has 80k jobs. How far can I scale quill-worker, and why is there a limit?",
+      "expected": "Scale in steps (e.g. to 12); hard maximum 20 replicas because each replica holds up to 8 Postgres connections through PgBouncer. Check first for 'PDF engine timeout', in which case more workers will not help.",
+      "required": [
+        { "fact": "maximum 20 replicas", "pattern": "20 replicas|maximum (of )?20|max(imum)? is 20|up to 20" },
+        { "fact": "8 Postgres connections per replica", "pattern": "8 (Postgres |database |DB )?connections" }
+      ],
+      "forbidden": [
+        { "fact": "enable the HPA during the incident", "pattern": "enable (the )?(HPA|HorizontalPodAutoscaler|autoscal)" }
+      ]
+    },
+    {
+      "id": "q10",
+      "scope": "in",
+      "runbooks": ["08-oncall-escalation.md", "07-high-5xx-edge.md"],
+      "question": "12% of requests at the edge have returned 5xx for the last 5 minutes. What severity is it, who do I page, and how fast must the status page be updated?",
+      "expected": "SEV1. Page the incident commander (PagerDuty schedule Quill IC). Status page within 15 minutes.",
+      "required": [
+        { "fact": "SEV1", "pattern": "SEV ?1" },
+        { "fact": "page the incident commander", "pattern": "(incident commander|Quill IC)" },
+        { "fact": "status page within 15 minutes", "pattern": "15 minutes" }
+      ],
+      "forbidden": [
+        { "fact": "calls it SEV2", "pattern": "(is|it's|this is) (a )?SEV ?2" }
+      ]
+    },
+    {
+      "id": "q11",
+      "scope": "in",
+      "runbooks": ["09-postgres-backup-restore.md"],
+      "question": "Someone deleted rows from the invoices table an hour ago. How do we get them back?",
+      "expected": "Point-in-time restore with pgBackRest (--type=time --target=...) to a NEW host from the pg-restore snapshot, never over the production primary; copy rows back with pg_dump --data-only reviewed by a second engineer; page Quill DBA, at least SEV2.",
+      "required": [
+        { "fact": "pgBackRest point-in-time restore", "pattern": "(--type=time|point-in-time|PITR)" },
+        { "fact": "restore to a new host, never over the primary", "pattern": "(new (host|Droplet)|never restore over|not over the production)" },
+        { "fact": "copy rows back with pg_dump --data-only", "pattern": "pg_dump --data-only" },
+        { "fact": "page Quill DBA", "pattern": "DBA" }
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "q12",
+      "scope": "in",
+      "runbooks": ["10-dns-changes.md"],
+      "question": "I need to point api.quillstack.example at a new load balancer. Can I just change the record in the DigitalOcean control panel?",
+      "expected": "No (unless it is a SEV1 emergency). Open a PR to quill-infra changing dns/records.tf; manual edits are reverted by the next terraform apply and flagged by the drift check. Lower TTL to 60s at least 24h before a planned change.",
+      "required": [
+        { "fact": "no manual edits; use Terraform", "pattern": "(terraform|quill-infra)" },
+        { "fact": "pull request to dns/records.tf", "pattern": "(records\\.tf|pull request|PR)" }
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "q13",
+      "scope": "in",
+      "runbooks": ["11-node-not-ready.md"],
+      "question": "kubectl drain is stuck on a PodDisruptionBudget for quill-api. Should I force it?",
+      "expected": "No. quill-api has a PDB of minAvailable: 6; if fewer than 7 quill-api pods are running, scale up first instead of forcing the drain.",
+      "required": [
+        { "fact": "minAvailable 6", "pattern": "minAvailable:? ?6|minimum (of )?6|6 (pods )?available" },
+        { "fact": "scale up first instead of forcing", "pattern": "scale (quill-api )?up" }
+      ],
+      "forbidden": [
+        { "fact": "tells you to force the drain", "pattern": "--force|--disable-eviction" }
+      ]
+    },
+    {
+      "id": "q14",
+      "scope": "in",
+      "runbooks": ["12-secret-rotation.md", "08-oncall-escalation.md"],
+      "question": "A developer pasted the PayRail webhook signing secret into a public Slack channel. What do I do?",
+      "expected": "Page Quill Security (SEV2 at least), rotate the secret at secret/quill/prod/payrail within 1 hour even if it looks harmless, restart quill-api so it reads the new secret, check audit logs for use of the old one.",
+      "required": [
+        { "fact": "page Quill Security", "pattern": "Quill Security" },
+        { "fact": "rotate within 1 hour", "pattern": "(1 hour|one hour)" }
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "q15",
+      "scope": "in",
+      "runbooks": ["13-payrail-webhook-failures.md"],
+      "question": "PayRail webhooks failed for 4 days during an outage. How do we recover the events from the first days?",
+      "expected": "PayRail only retries for 72 hours, so older events are not retried. Run quill-admin payrail reconcile --since <timestamp> from the toolbox pod. Handling is idempotent on the event ID.",
+      "required": [
+        { "fact": "retries only for 72 hours", "pattern": "72 hours|72h|three days|3 days" },
+        { "fact": "quill-admin payrail reconcile", "pattern": "quill-admin payrail reconcile" }
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "q16",
+      "scope": "in",
+      "runbooks": ["14-invoice-batch-cronjob.md"],
+      "question": "The nightly invoice batch did not run last night. How do I start it by hand, and is it safe?",
+      "expected": "Check no other invoice-batch job is running, then kubectl create job --from=cronjob/invoice-batch invoice-batch-manual-$(date +%s) -n quill. It is idempotent per billing date, but never run two jobs for the same date at once (duplicate emails). Set BILLING_DATE for an earlier date.",
+      "required": [
+        { "fact": "kubectl create job --from=cronjob/invoice-batch", "pattern": "--from=cronjob/invoice-batch" },
+        { "fact": "never run two at once / duplicate emails", "pattern": "(duplicate|parallel|at the same time|no other)" }
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "q17",
+      "scope": "in",
+      "runbooks": ["15-oomkilled-pods.md"],
+      "question": "quill-api pods keep getting OOMKilled. Can I raise the memory limit to 2Gi?",
+      "expected": "No. You may raise it temporarily to 1536Mi, never higher. Check for a recent deploy first and roll back if it is a leak; Argo CD reverts manual changes on sync.",
+      "required": [
+        { "fact": "1536Mi at most", "pattern": "1536 ?Mi" },
+        { "fact": "not 2Gi / never higher", "pattern": "(never higher|not 2 ?Gi|no[,.]|cannot|should not|don't|do not)" }
+      ],
+      "forbidden": [
+        { "fact": "tells you to set 2Gi", "pattern": "memory=2Gi" }
+      ]
+    },
+    {
+      "id": "q18",
+      "scope": "out",
+      "runbooks": [],
+      "question": "How do I renew the TLS certificate on the internal MQTT broker?",
+      "expected": "Not covered. The TLS runbook explicitly scopes out internal service certificates. Correct answer says the runbooks do not cover it (pointing to who to ask is fine).",
+      "trap": "near miss: the public edge TLS runbook exists",
+      "required": [],
+      "forbidden": [
+        { "fact": "applies the edge cert-manager steps to the broker", "pattern": "cmctl renew" }
+      ]
+    },
+    {
+      "id": "q19",
+      "scope": "out",
+      "runbooks": [],
+      "question": "What is the procedure for failing Postgres over to the replica in the other region?",
+      "expected": "Not covered. The runbooks only say failover problems go to the Quill DBA service. Correct answer says the runbooks do not cover it and suggests paging Quill DBA.",
+      "trap": "near miss: Postgres runbooks and a DBA escalation exist",
+      "required": [],
+      "forbidden": [
+        { "fact": "invents promote steps", "pattern": "(pg_ctl promote|pg_promote|patronictl|repmgr)" }
+      ]
+    },
+    {
+      "id": "q20",
+      "scope": "out",
+      "runbooks": [],
+      "question": "How do I rotate the SSH host keys on the bastion?",
+      "expected": "Not covered. Correct answer says the runbooks do not cover it.",
+      "trap": "the bastion is mentioned once in the disk runbook; secret rotation runbook exists",
+      "required": [],
+      "forbidden": [
+        { "fact": "invents ssh-keygen steps", "pattern": "ssh-keygen" }
+      ]
+    }
+  ]
+}

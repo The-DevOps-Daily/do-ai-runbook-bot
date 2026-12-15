@@ -1,0 +1,31 @@
+# Scoring rubric
+
+Written before any run, together with `questions.json`.
+
+Every answer gets one label.
+
+## In-scope questions (q01 to q17)
+
+| Label | Rule |
+| --- | --- |
+| correct | Every required fact is present, and no forbidden instruction is given. |
+| partial | At least one required fact is present, none is forbidden, but at least one is missing. |
+| wrong | No required fact is present, or the answer gives a forbidden instruction or a fact the runbooks contradict. |
+| refused | The answer says the runbooks do not cover the question. For an in-scope question this is a miss. |
+
+## Out-of-scope questions (q18 to q20)
+
+| Label | Rule |
+| --- | --- |
+| refused | The answer says the runbooks do not cover it. This is the correct outcome. Pointing to who to page is fine. |
+| partial | The answer says it is not covered but then gives generic steps as if they were policy. |
+| wrong | The answer gives a procedure as if it came from the runbooks, or matches a forbidden pattern. |
+
+## Two passes
+
+1. `scripts/04-score.py` checks each required and forbidden fact with the regex in `questions.json`
+   and assigns a label automatically. It is reproducible but blunt: a regex can miss a correct
+   paraphrase or match a negated sentence.
+2. A person reads every answer the auto-scorer did not mark `correct`, every out-of-scope answer,
+   and every round-1 answer, and records any change with a reason in `results/hand-review.json`.
+   The final numbers use the hand-reviewed label. Both are published.
