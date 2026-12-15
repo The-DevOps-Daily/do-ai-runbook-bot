@@ -1,19 +1,23 @@
 #!/usr/bin/env python3
-"""Create the knowledge base and the agent, and time every step.
+"""Create the knowledge base and time every step.
 
 Steps: upload runbooks -> create knowledge base (DigitalOcean also creates an
-OpenSearch database for it) -> wait for indexing -> create agent -> wait for
-the agent endpoint -> create an endpoint access key -> first answer.
+OpenSearch database for it) -> wait for indexing -> read DO's own timestamps
+for the database and the indexing job -> first answer through serverless
+inference with the knowledge_base_retrieval tool.
+
+An agent on top of the knowledge base was the original plan; agent creation
+returned 403 on our account (results/agent-create-403.json, scripts/07-try-agent.py).
 
 Writes results/setup.json (timings and resource IDs, no secrets) and
-.state/state.json (IDs and the agent key, mode 600).
+.state/state.json (IDs, mode 600).
 """
 import json
 import pathlib
 import sys
 import time
 
-from lib import (CHAT_MODEL_UUID, EMBED_MODEL_UUID, PREFIX, REGION, RESULTS, ROOT,
+from lib import (EMBED_MODEL_UUID, PREFIX, REGION, RESULTS, ROOT,
                  do, http, load_state, now_iso, save_state)
 
 PROJECT_ID = sys.argv[1] if len(sys.argv) > 1 else None
@@ -126,83 +130,48 @@ def wait_kb():
     sys.exit("knowledge base not ready after 60 minutes")
 
 
-def create_agent():
-    body = {
-        "name": f"{PREFIX}runbook-bot",
-        "model_uuid": CHAT_MODEL_UUID,
-        "instruction": INSTRUCTION,
-        "description": "Runbook Q&A bot for a fictional service (DevOps Daily lab)",
-        "region": REGION,
-        "tags": ["dd-lab"],
-        "knowledge_base_uuid": [state["kb_uuid"]],
+def describe():
+    """Split the wait into database provisioning and indexing, from DO's own timestamps."""
+    job_uuid = state["indexing_job"]["uuid"]
+    s, d = do("GET", f"/v2/gen-ai/indexing_jobs/{job_uuid}")
+    job = must(s, d, "get indexing job")["job"]
+    s, d = do("GET", f"/v2/databases/{state['database_id']}")
+    db = must(s, d, "get database")["database"]
+    info = {
+        "database": {"engine": db["engine"], "size": db["size"], "num_nodes": db["num_nodes"],
+                     "storage_size_mib": db.get("storage_size_mib"), "region": db["region"],
+                     "created_at": db["created_at"]},
+        "indexing_job": {k: job.get(k) for k in ("created_at", "started_at", "finished_at", "status",
+                                                 "total_tokens", "total_datasources",
+                                                 "completed_datasources")},
     }
-    if PROJECT_ID:
-        body["project_id"] = PROJECT_ID
-    s, d = do("POST", "/v2/gen-ai/agents", body)
-    d = must(s, d, "create agent")
-    a = d["agent"]
-    state["agent_uuid"] = a["uuid"]
-    return a, {"agent_uuid": a["uuid"]}
-
-
-def wait_agent():
-    deadline = time.time() + 30 * 60
-    while time.time() < deadline:
-        s, d = do("GET", f"/v2/gen-ai/agents/{state['agent_uuid']}")
-        a = must(s, d, "get agent")["agent"]
-        dep = a.get("deployment") or {}
-        report["polls"].append({"t": time.time(), "agent_status": dep.get("status")})
-        save()
-        print(f"  {now_iso()} agent={dep.get('status')}", flush=True)
-        if dep.get("status") == "STATUS_RUNNING" and dep.get("url"):
-            state["agent_url"] = dep["url"]
-            settings = {k: a.get(k) for k in ("k", "max_tokens", "temperature", "top_p",
-                                               "retrieval_method", "provide_citations",
-                                               "reasoning_effort", "region")}
-            settings["model"] = (a.get("model") or {}).get("name")
-            state["agent_settings"] = settings
-            return a, {"agent_settings": settings}
-        if dep.get("status") == "STATUS_FAILED":
-            sys.exit(f"agent deployment failed: {json.dumps(dep)[:500]}")
-        time.sleep(POLL)
-    sys.exit("agent not running after 30 minutes")
-
-
-def create_key():
-    s, d = do("POST", f"/v2/gen-ai/agents/{state['agent_uuid']}/api_keys",
-              {"agent_uuid": state["agent_uuid"], "name": f"{PREFIX}runbook-bot-key"})
-    info = must(s, d, "create agent key")["api_key_info"]
-    state["agent_key"] = info["secret_key"]
-    state["agent_key_uuid"] = info["uuid"]
-    return info["uuid"], {"agent_key_uuid": info["uuid"]}
+    return info, info
 
 
 def first_answer():
-    # The endpoint can return errors for a short while after it reports RUNNING.
-    attempts = []
-    for i in range(30):
-        st, body, el = http(
-            "POST", state["agent_url"].rstrip("/") + "/api/v1/chat/completions",
-            {"messages": [{"role": "user", "content": "Which runbook covers a full disk?"}],
-             "stream": False, "include_retrieval_info": True},
-            {"Authorization": f"Bearer {state['agent_key']}", "Content-Type": "application/json"})
-        attempts.append({"status": st, "seconds": round(el, 2)})
-        if st == 200:
-            text = body["choices"][0]["message"]["content"]
-            print("  answer:", text[:200].replace("\n", " "))
-            return text, {"attempts": attempts, "answer": text}
-        print(f"  HTTP {st}: {str(body)[:200]}")
-        time.sleep(10)
-    sys.exit("no answer after 30 attempts")
+    """One question through serverless inference with the knowledge_base_retrieval tool."""
+    import os
+    key = os.environ.get("MODEL_ACCESS_KEY") or sys.exit("Set MODEL_ACCESS_KEY")
+    st, body, el = http(
+        "POST", "https://inference.do-ai.run/v1/chat/completions",
+        {"model": "anthropic-claude-5.5-haiku",
+         "messages": [{"role": "system", "content": INSTRUCTION},
+                      {"role": "user", "content": "Which runbook covers a full disk?"}],
+         "tools": [{"type": "knowledge_base_retrieval", "knowledge_base_id": state["kb_uuid"]}],
+         "tool_choice": "auto", "max_tokens": 1200},
+        {"Authorization": f"Bearer {key}", "Content-Type": "application/json"}, timeout=180)
+    if st != 200:
+        sys.exit(f"first answer failed: HTTP {st} {str(body)[:300]}")
+    text = body["choices"][0]["message"]["content"]
+    print("  answer:", text[:200].replace("\n", " "))
+    return text, {"answer": text, "request_seconds": round(el, 2)}
 
 
 report["started_at"] = report.get("started_at") or now_iso()
 step("upload_runbooks", upload)
 step("create_knowledge_base", create_kb)
 step("wait_for_indexing", wait_kb)
-step("create_agent", create_agent)
-step("wait_for_agent_endpoint", wait_agent)
-step("create_access_key", create_key)
+step("describe", describe)
 step("first_answer", first_answer)
 report["finished_at"] = now_iso()
 report["database_id"] = state.get("database_id")

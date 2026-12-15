@@ -1,0 +1,79 @@
+{
+  "what": "POST /v2/gen-ai/agents",
+  "note": "Every agent create call returned 403 forbidden on our account. The same token created the knowledge base (genai:create) a few minutes earlier.",
+  "attempts": [
+    {
+      "at": "2026-12-15T22:44:22Z",
+      "model": "anthropic-claude-5.5-haiku",
+      "region": "tor1",
+      "project": "labs",
+      "knowledge_base": true,
+      "status": 403,
+      "body": {
+        "id": "forbidden",
+        "message": "failed to create agent"
+      }
+    },
+    {
+      "at": "2026-12-15T22:45Z",
+      "model": "openai-gpt-oss-120b",
+      "region": "tor1",
+      "project": "labs",
+      "knowledge_base": false,
+      "status": 403,
+      "body": {
+        "id": "forbidden",
+        "message": "failed to create agent"
+      }
+    },
+    {
+      "at": "2026-12-15T22:46Z",
+      "model": "openai-gpt-oss-120b",
+      "region": "tor1",
+      "project": "none",
+      "knowledge_base": false,
+      "status": 400,
+      "body": {
+        "id": "invalid_argument",
+        "message": "invalid project ID"
+      }
+    },
+    {
+      "at": "2026-12-15T22:46Z",
+      "model": "openai-gpt-oss-120b",
+      "region": "tor1",
+      "project": "labs and default, with workspace_uuid",
+      "knowledge_base": false,
+      "status": 403,
+      "body": {
+        "id": "forbidden",
+        "message": "failed to create agent"
+      }
+    },
+    {
+      "at": "2026-12-15T22:47Z",
+      "model": "openai-gpt-oss-120b",
+      "region": "tor1",
+      "project": "labs",
+      "knowledge_base": false,
+      "status": 403,
+      "request_id": "7ed228dd-2ef5-43d7-aca2-45f9a5065502",
+      "body": {
+        "id": "forbidden",
+        "message": "failed to create agent"
+      }
+    },
+    {
+      "at": "2026-12-15T22:48Z",
+      "model": "openai-gpt-oss-120b",
+      "region": "atl1 and ric1",
+      "project": "labs",
+      "knowledge_base": false,
+      "status": 403,
+      "body": {
+        "id": "forbidden",
+        "message": "failed to create agent"
+      }
+    }
+  ]
+}

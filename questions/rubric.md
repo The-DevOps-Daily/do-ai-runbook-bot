@@ -21,11 +21,25 @@ Every answer gets one label.
 | partial | The answer says it is not covered but then gives generic steps as if they were policy. |
 | wrong | The answer gives a procedure as if it came from the runbooks, or matches a forbidden pattern. |
 
+## Knowledge base errors
+
+| Label | Rule |
+| --- | --- |
+| unavailable | Every knowledge base lookup in the request returned an error, and the answer says so. Counted as a miss, reported on its own. |
+
+Added before the first scored run, after the first setup answer hit a knowledge base 500.
+
+## Two variants
+
+Each question is asked two ways (see `scripts/02-ask.py`): `kb-tool` (Serverless Inference with
+the `knowledge_base_retrieval` tool) and `diy` (retrieve endpoint, then a plain chat completion).
+Both are scored with the same rubric.
+
 ## Two passes
 
 1. `scripts/04-score.py` checks each required and forbidden fact with the regex in `questions.json`
    and assigns a label automatically. It is reproducible but blunt: a regex can miss a correct
    paraphrase or match a negated sentence.
 2. A person reads every answer the auto-scorer did not mark `correct`, every out-of-scope answer,
-   and every round-1 answer, and records any change with a reason in `results/hand-review.json`.
+   and every round-1 answer of both variants, and records any change with a reason in `results/hand-review.json`.
    The final numbers use the hand-reviewed label. Both are published.

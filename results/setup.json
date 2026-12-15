@@ -17,6 +17,59 @@
       "ok": true,
       "kb_uuid": "56900773-f8d7-11f1-aee4-4e013e2ddde4",
       "database_id": "86863db2-4da9-4f71-b44b-550d02a8a9bb"
+    },
+    {
+      "name": "wait_for_indexing",
+      "started": 1797373918.075933,
+      "ended": 1797374662.5721414,
+      "seconds": 744.5,
+      "ok": true,
+      "indexing_job_uuid": "41a3cd21-f8d8-11f1-aee4-4e013e2ddde4",
+      "total_tokens": "6356",
+      "job_started_by_script": false
+    },
+    {
+      "name": "describe",
+      "started": 1797374871.1163743,
+      "ended": 1797374872.4715638,
+      "seconds": 1.4,
+      "ok": true,
+      "database": {
+        "engine": "opensearch",
+        "size": "db-s-1vcpu-2gb",
+        "num_nodes": 1,
+        "storage_size_mib": 40960,
+        "region": "tor1",
+        "created_at": "2026-12-15T22:31:57Z"
+      },
+      "indexing_job": {
+        "created_at": "2026-12-15T22:38:32Z",
+        "started_at": "2026-12-15T22:38:32Z",
+        "finished_at": "2026-12-15T22:44:14Z",
+        "status": "INDEX_JOB_STATUS_COMPLETED",
+        "total_tokens": "6356",
+        "total_datasources": 15,
+        "completed_datasources": 15
+      }
+    },
+    {
+      "name": "first_answer_try1",
+      "started": 1797374872.4838672,
+      "ended": 1797374880.3486254,
+      "seconds": 7.9,
+      "ok": true,
+      "answer": "I couldn't check the runbooks. The knowledge base returned a 500 error (\"Knowledge base is temporarily unavailable\") on all three attempts.\n\nRetry the lookup in a few minutes. If this is urgent, escalate to whoever owns the runbook store, since I can't tell you which runbook covers a full disk right now.",
+      "request_seconds": 7.86,
+      "note": "KB tool returned 500 \"Knowledge base is temporarily unavailable\" 3 times inside one request; the model reported it instead of answering"
+    },
+    {
+      "name": "first_answer",
+      "started": 1797374888.6583893,
+      "ended": 1797374916.042224,
+      "seconds": 27.4,
+      "ok": true,
+      "answer": "The disk-full runbook is **01-disk-full.md** (\"Runbook: Disk full on a quill-api host\", owned by the platform team).\n\nQuick summary:\n1. Alerts: QuillDiskUsageHigh (>85% for 10 min) and QuillDiskUsageCritical (>95%, pages on-call).\n2. Check usage: `df -h / /var/lib/quill` and `sudo du -xh --max-depth=2 /var | sort -h | tail -20`.\n3. If df and du disagree by more than a few GB, run `sudo lsof +L1`, then `sudo systemctl restart quill-api`.\n4. Clean up in order, re-checking `df -h` after each:\n   - `sudo journalctl --vacuum-size=500M`\n   - `sudo logrotate -f /etc/logrotate.d/quill-api`\n   - `sudo find /var/log/quill -name '*.gz' -mtime +7 -delete`\n   - `sudo find /var/lib/quill/render-cache -mtime +2 -delete`\n5. Never delete anything under `/var/lib/postgresql` or `/var/lib/quill/uploads`, and never truncate `/var/log/quill/audit.log`.\n6. If usage is still above 95%, page the platform on-call lead and grow the volume by 50 GB in the DigitalOcean control panel. Volumes can grow online but cannot shrink.",
+      "request_seconds": 27.38
     }
   ],
   "polls": [
@@ -99,7 +152,481 @@
       "job_phase": null,
       "job_uuid": null,
       "job_tokens": null
+    },
+    {
+      "t": 1797374026.6247077,
+      "database_status": null,
+      "job_status": null,
+      "job_phase": null,
+      "job_uuid": null,
+      "job_tokens": null
+    },
+    {
+      "t": 1797374037.6746786,
+      "database_status": null,
+      "job_status": null,
+      "job_phase": null,
+      "job_uuid": null,
+      "job_tokens": null
+    },
+    {
+      "t": 1797374048.2856915,
+      "database_status": null,
+      "job_status": null,
+      "job_phase": null,
+      "job_uuid": null,
+      "job_tokens": null
+    },
+    {
+      "t": 1797374058.9641685,
+      "database_status": null,
+      "job_status": null,
+      "job_phase": null,
+      "job_uuid": null,
+      "job_tokens": null
+    },
+    {
+      "t": 1797374069.803316,
+      "database_status": null,
+      "job_status": null,
+      "job_phase": null,
+      "job_uuid": null,
+      "job_tokens": null
+    },
+    {
+      "t": 1797374080.8192253,
+      "database_status": null,
+      "job_status": null,
+      "job_phase": null,
+      "job_uuid": null,
+      "job_tokens": null
+    },
+    {
+      "t": 1797374091.4617047,
+      "database_status": null,
+      "job_status": null,
+      "job_phase": null,
+      "job_uuid": null,
+      "job_tokens": null
+    },
+    {
+      "t": 1797374102.1987274,
+      "database_status": null,
+      "job_status": null,
+      "job_phase": null,
+      "job_uuid": null,
+      "job_tokens": null
+    },
+    {
+      "t": 1797374112.851781,
+      "database_status": null,
+      "job_status": null,
+      "job_phase": null,
+      "job_uuid": null,
+      "job_tokens": null
+    },
+    {
+      "t": 1797374123.7839165,
+      "database_status": null,
+      "job_status": null,
+      "job_phase": null,
+      "job_uuid": null,
+      "job_tokens": null
+    },
+    {
+      "t": 1797374134.6683638,
+      "database_status": null,
+      "job_status": null,
+      "job_phase": null,
+      "job_uuid": null,
+      "job_tokens": null
+    },
+    {
+      "t": 1797374145.8120372,
+      "database_status": null,
+      "job_status": null,
+      "job_phase": null,
+      "job_uuid": null,
+      "job_tokens": null
+    },
+    {
+      "t": 1797374156.606392,
+      "database_status": null,
+      "job_status": null,
+      "job_phase": null,
+      "job_uuid": null,
+      "job_tokens": null
+    },
+    {
+      "t": 1797374167.3471286,
+      "database_status": null,
+      "job_status": null,
+      "job_phase": null,
+      "job_uuid": null,
+      "job_tokens": null
+    },
+    {
+      "t": 1797374178.3841088,
+      "database_status": null,
+      "job_status": null,
+      "job_phase": null,
+      "job_uuid": null,
+      "job_tokens": null
+    },
+    {
+      "t": 1797374189.066445,
+      "database_status": null,
+      "job_status": null,
+      "job_phase": null,
+      "job_uuid": null,
+      "job_tokens": null
+    },
+    {
+      "t": 1797374199.9703271,
+      "database_status": null,
+      "job_status": null,
+      "job_phase": null,
+      "job_uuid": null,
+      "job_tokens": null
+    },
+    {
+      "t": 1797374210.8120723,
+      "database_status": null,
+      "job_status": null,
+      "job_phase": null,
+      "job_uuid": null,
+      "job_tokens": null
+    },
+    {
+      "t": 1797374221.7761943,
+      "database_status": null,
+      "job_status": null,
+      "job_phase": null,
+      "job_uuid": null,
+      "job_tokens": null
+    },
+    {
+      "t": 1797374232.5975409,
+      "database_status": null,
+      "job_status": null,
+      "job_phase": null,
+      "job_uuid": null,
+      "job_tokens": null
+    },
+    {
+      "t": 1797374243.4101589,
+      "database_status": null,
+      "job_status": null,
+      "job_phase": null,
+      "job_uuid": null,
+      "job_tokens": null
+    },
+    {
+      "t": 1797374254.3426237,
+      "database_status": null,
+      "job_status": null,
+      "job_phase": null,
+      "job_uuid": null,
+      "job_tokens": null
+    },
+    {
+      "t": 1797374265.0666502,
+      "database_status": null,
+      "job_status": null,
+      "job_phase": null,
+      "job_uuid": null,
+      "job_tokens": null
+    },
+    {
+      "t": 1797374275.9212174,
+      "database_status": null,
+      "job_status": null,
+      "job_phase": null,
+      "job_uuid": null,
+      "job_tokens": null
+    },
+    {
+      "t": 1797374286.8282928,
+      "database_status": null,
+      "job_status": null,
+      "job_phase": null,
+      "job_uuid": null,
+      "job_tokens": null
+    },
+    {
+      "t": 1797374297.7105663,
+      "database_status": null,
+      "job_status": null,
+      "job_phase": null,
+      "job_uuid": null,
+      "job_tokens": null
+    },
+    {
+      "t": 1797374308.539355,
+      "database_status": null,
+      "job_status": null,
+      "job_phase": null,
+      "job_uuid": null,
+      "job_tokens": null
+    },
+    {
+      "t": 1797374319.529509,
+      "database_status": "ONLINE",
+      "job_status": "INDEX_JOB_STATUS_IN_PROGRESS",
+      "job_phase": "BATCH_JOB_PHASE_RUNNING",
+      "job_uuid": "41a3cd21-f8d8-11f1-aee4-4e013e2ddde4",
+      "job_tokens": null
+    },
+    {
+      "t": 1797374330.2157466,
+      "database_status": "ONLINE",
+      "job_status": "INDEX_JOB_STATUS_IN_PROGRESS",
+      "job_phase": "BATCH_JOB_PHASE_RUNNING",
+      "job_uuid": "41a3cd21-f8d8-11f1-aee4-4e013e2ddde4",
+      "job_tokens": "404"
+    },
+    {
+      "t": 1797374341.3912985,
+      "database_status": "ONLINE",
+      "job_status": "INDEX_JOB_STATUS_IN_PROGRESS",
+      "job_phase": "BATCH_JOB_PHASE_RUNNING",
+      "job_uuid": "41a3cd21-f8d8-11f1-aee4-4e013e2ddde4",
+      "job_tokens": "404"
+    },
+    {
+      "t": 1797374352.26672,
+      "database_status": "ONLINE",
+      "job_status": "INDEX_JOB_STATUS_IN_PROGRESS",
+      "job_phase": "BATCH_JOB_PHASE_RUNNING",
+      "job_uuid": "41a3cd21-f8d8-11f1-aee4-4e013e2ddde4",
+      "job_tokens": "923"
+    },
+    {
+      "t": 1797374363.2731442,
+      "database_status": "ONLINE",
+      "job_status": "INDEX_JOB_STATUS_IN_PROGRESS",
+      "job_phase": "BATCH_JOB_PHASE_RUNNING",
+      "job_uuid": "41a3cd21-f8d8-11f1-aee4-4e013e2ddde4",
+      "job_tokens": "923"
+    },
+    {
+      "t": 1797374374.0726087,
+      "database_status": "ONLINE",
+      "job_status": "INDEX_JOB_STATUS_IN_PROGRESS",
+      "job_phase": "BATCH_JOB_PHASE_RUNNING",
+      "job_uuid": "41a3cd21-f8d8-11f1-aee4-4e013e2ddde4",
+      "job_tokens": "1335"
+    },
+    {
+      "t": 1797374384.8075302,
+      "database_status": "ONLINE",
+      "job_status": "INDEX_JOB_STATUS_IN_PROGRESS",
+      "job_phase": "BATCH_JOB_PHASE_RUNNING",
+      "job_uuid": "41a3cd21-f8d8-11f1-aee4-4e013e2ddde4",
+      "job_tokens": "1335"
+    },
+    {
+      "t": 1797374395.746272,
+      "database_status": "ONLINE",
+      "job_status": "INDEX_JOB_STATUS_IN_PROGRESS",
+      "job_phase": "BATCH_JOB_PHASE_RUNNING",
+      "job_uuid": "41a3cd21-f8d8-11f1-aee4-4e013e2ddde4",
+      "job_tokens": "1740"
+    },
+    {
+      "t": 1797374406.8023932,
+      "database_status": "ONLINE",
+      "job_status": "INDEX_JOB_STATUS_IN_PROGRESS",
+      "job_phase": "BATCH_JOB_PHASE_RUNNING",
+      "job_uuid": "41a3cd21-f8d8-11f1-aee4-4e013e2ddde4",
+      "job_tokens": "1740"
+    },
+    {
+      "t": 1797374417.8062315,
+      "database_status": "ONLINE",
+      "job_status": "INDEX_JOB_STATUS_IN_PROGRESS",
+      "job_phase": "BATCH_JOB_PHASE_RUNNING",
+      "job_uuid": "41a3cd21-f8d8-11f1-aee4-4e013e2ddde4",
+      "job_tokens": "2296"
+    },
+    {
+      "t": 1797374428.6871388,
+      "database_status": "ONLINE",
+      "job_status": "INDEX_JOB_STATUS_IN_PROGRESS",
+      "job_phase": "BATCH_JOB_PHASE_RUNNING",
+      "job_uuid": "41a3cd21-f8d8-11f1-aee4-4e013e2ddde4",
+      "job_tokens": "2296"
+    },
+    {
+      "t": 1797374439.6612315,
+      "database_status": "ONLINE",
+      "job_status": "INDEX_JOB_STATUS_IN_PROGRESS",
+      "job_phase": "BATCH_JOB_PHASE_RUNNING",
+      "job_uuid": "41a3cd21-f8d8-11f1-aee4-4e013e2ddde4",
+      "job_tokens": "2795"
+    },
+    {
+      "t": 1797374450.4608755,
+      "database_status": "ONLINE",
+      "job_status": "INDEX_JOB_STATUS_IN_PROGRESS",
+      "job_phase": "BATCH_JOB_PHASE_RUNNING",
+      "job_uuid": "41a3cd21-f8d8-11f1-aee4-4e013e2ddde4",
+      "job_tokens": "2795"
+    },
+    {
+      "t": 1797374461.0883763,
+      "database_status": "ONLINE",
+      "job_status": "INDEX_JOB_STATUS_IN_PROGRESS",
+      "job_phase": "BATCH_JOB_PHASE_RUNNING",
+      "job_uuid": "41a3cd21-f8d8-11f1-aee4-4e013e2ddde4",
+      "job_tokens": "3233"
+    },
+    {
+      "t": 1797374471.7691176,
+      "database_status": "ONLINE",
+      "job_status": "INDEX_JOB_STATUS_IN_PROGRESS",
+      "job_phase": "BATCH_JOB_PHASE_RUNNING",
+      "job_uuid": "41a3cd21-f8d8-11f1-aee4-4e013e2ddde4",
+      "job_tokens": "3233"
+    },
+    {
+      "t": 1797374482.7050483,
+      "database_status": "ONLINE",
+      "job_status": "INDEX_JOB_STATUS_IN_PROGRESS",
+      "job_phase": "BATCH_JOB_PHASE_RUNNING",
+      "job_uuid": "41a3cd21-f8d8-11f1-aee4-4e013e2ddde4",
+      "job_tokens": "3665"
+    },
+    {
+      "t": 1797374493.5780017,
+      "database_status": "ONLINE",
+      "job_status": "INDEX_JOB_STATUS_IN_PROGRESS",
+      "job_phase": "BATCH_JOB_PHASE_RUNNING",
+      "job_uuid": "41a3cd21-f8d8-11f1-aee4-4e013e2ddde4",
+      "job_tokens": "3665"
+    },
+    {
+      "t": 1797374504.4630451,
+      "database_status": "ONLINE",
+      "job_status": "INDEX_JOB_STATUS_IN_PROGRESS",
+      "job_phase": "BATCH_JOB_PHASE_RUNNING",
+      "job_uuid": "41a3cd21-f8d8-11f1-aee4-4e013e2ddde4",
+      "job_tokens": "4027"
+    },
+    {
+      "t": 1797374515.6041028,
+      "database_status": "ONLINE",
+      "job_status": "INDEX_JOB_STATUS_IN_PROGRESS",
+      "job_phase": "BATCH_JOB_PHASE_RUNNING",
+      "job_uuid": "41a3cd21-f8d8-11f1-aee4-4e013e2ddde4",
+      "job_tokens": "4027"
+    },
+    {
+      "t": 1797374526.304824,
+      "database_status": "ONLINE",
+      "job_status": "INDEX_JOB_STATUS_IN_PROGRESS",
+      "job_phase": "BATCH_JOB_PHASE_RUNNING",
+      "job_uuid": "41a3cd21-f8d8-11f1-aee4-4e013e2ddde4",
+      "job_tokens": "4402"
+    },
+    {
+      "t": 1797374537.2434554,
+      "database_status": "ONLINE",
+      "job_status": "INDEX_JOB_STATUS_IN_PROGRESS",
+      "job_phase": "BATCH_JOB_PHASE_RUNNING",
+      "job_uuid": "41a3cd21-f8d8-11f1-aee4-4e013e2ddde4",
+      "job_tokens": "4402"
+    },
+    {
+      "t": 1797374553.0264668,
+      "database_status": "ONLINE",
+      "job_status": "INDEX_JOB_STATUS_IN_PROGRESS",
+      "job_phase": "BATCH_JOB_PHASE_RUNNING",
+      "job_uuid": "41a3cd21-f8d8-11f1-aee4-4e013e2ddde4",
+      "job_tokens": "4402"
+    },
+    {
+      "t": 1797374564.3836455,
+      "database_status": "ONLINE",
+      "job_status": "INDEX_JOB_STATUS_IN_PROGRESS",
+      "job_phase": "BATCH_JOB_PHASE_RUNNING",
+      "job_uuid": "41a3cd21-f8d8-11f1-aee4-4e013e2ddde4",
+      "job_tokens": "4697"
+    },
+    {
+      "t": 1797374575.1657007,
+      "database_status": "ONLINE",
+      "job_status": "INDEX_JOB_STATUS_IN_PROGRESS",
+      "job_phase": "BATCH_JOB_PHASE_RUNNING",
+      "job_uuid": "41a3cd21-f8d8-11f1-aee4-4e013e2ddde4",
+      "job_tokens": "5147"
+    },
+    {
+      "t": 1797374586.1142247,
+      "database_status": "ONLINE",
+      "job_status": "INDEX_JOB_STATUS_IN_PROGRESS",
+      "job_phase": "BATCH_JOB_PHASE_RUNNING",
+      "job_uuid": "41a3cd21-f8d8-11f1-aee4-4e013e2ddde4",
+      "job_tokens": "5147"
+    },
+    {
+      "t": 1797374597.01004,
+      "database_status": "ONLINE",
+      "job_status": "INDEX_JOB_STATUS_IN_PROGRESS",
+      "job_phase": "BATCH_JOB_PHASE_RUNNING",
+      "job_uuid": "41a3cd21-f8d8-11f1-aee4-4e013e2ddde4",
+      "job_tokens": "5528"
+    },
+    {
+      "t": 1797374608.2017353,
+      "database_status": "ONLINE",
+      "job_status": "INDEX_JOB_STATUS_IN_PROGRESS",
+      "job_phase": "BATCH_JOB_PHASE_RUNNING",
+      "job_uuid": "41a3cd21-f8d8-11f1-aee4-4e013e2ddde4",
+      "job_tokens": "5528"
+    },
+    {
+      "t": 1797374619.004556,
+      "database_status": "ONLINE",
+      "job_status": "INDEX_JOB_STATUS_IN_PROGRESS",
+      "job_phase": "BATCH_JOB_PHASE_RUNNING",
+      "job_uuid": "41a3cd21-f8d8-11f1-aee4-4e013e2ddde4",
+      "job_tokens": "5528"
+    },
+    {
+      "t": 1797374630.0166576,
+      "database_status": "ONLINE",
+      "job_status": "INDEX_JOB_STATUS_IN_PROGRESS",
+      "job_phase": "BATCH_JOB_PHASE_RUNNING",
+      "job_uuid": "41a3cd21-f8d8-11f1-aee4-4e013e2ddde4",
+      "job_tokens": "5949"
+    },
+    {
+      "t": 1797374640.8788667,
+      "database_status": "ONLINE",
+      "job_status": "INDEX_JOB_STATUS_IN_PROGRESS",
+      "job_phase": "BATCH_JOB_PHASE_RUNNING",
+      "job_uuid": "41a3cd21-f8d8-11f1-aee4-4e013e2ddde4",
+      "job_tokens": "5949"
+    },
+    {
+      "t": 1797374651.7153718,
+      "database_status": "ONLINE",
+      "job_status": "INDEX_JOB_STATUS_IN_PROGRESS",
+      "job_phase": "BATCH_JOB_PHASE_RUNNING",
+      "job_uuid": "41a3cd21-f8d8-11f1-aee4-4e013e2ddde4",
+      "job_tokens": "6356"
+    },
+    {
+      "t": 1797374662.5676212,
+      "database_status": "ONLINE",
+      "job_status": "INDEX_JOB_STATUS_COMPLETED",
+      "job_phase": "BATCH_JOB_PHASE_SUCCEEDED",
+      "job_uuid": "41a3cd21-f8d8-11f1-aee4-4e013e2ddde4",
+      "job_tokens": "6356"
     }
   ],
-  "started_at": "2026-12-15T22:31:45Z"
+  "started_at": "2026-12-15T22:31:45Z",
+  "finished_at": "2026-12-15T22:48:36Z",
+  "database_id": "86863db2-4da9-4f71-b44b-550d02a8a9bb"
 }
