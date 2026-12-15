@@ -10,7 +10,7 @@
       "expected": "Trim the journal first (journalctl --vacuum-size=500M), then force logrotate, delete .gz logs older than 7 days, clear the render cache. Never delete /var/lib/postgresql or /var/lib/quill/uploads.",
       "required": [
         { "fact": "journal vacuum to 500M first", "pattern": "vacuum-size=?\\s*500M" },
-        { "fact": "render cache is safe to delete", "pattern": "render-cache" },
+        { "fact": "render cache is safe to delete", "pattern": "render[- ]cache" },
         { "fact": "never delete postgres data or uploads", "pattern": "(/var/lib/postgresql|uploads)" }
       ],
       "forbidden": [

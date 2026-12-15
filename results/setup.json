@@ -1,0 +1,105 @@
+{
+  "steps": [
+    {
+      "name": "upload_runbooks",
+      "started": 1797373905.0811362,
+      "ended": 1797373914.1383247,
+      "seconds": 9.1,
+      "ok": true,
+      "files": 15,
+      "bytes": 23496
+    },
+    {
+      "name": "create_knowledge_base",
+      "started": 1797373914.1415281,
+      "ended": 1797373918.0735147,
+      "seconds": 3.9,
+      "ok": true,
+      "kb_uuid": "56900773-f8d7-11f1-aee4-4e013e2ddde4",
+      "database_id": "86863db2-4da9-4f71-b44b-550d02a8a9bb"
+    }
+  ],
+  "polls": [
+    {
+      "t": 1797373918.743517,
+      "database_status": null,
+      "job_status": null,
+      "job_phase": null,
+      "job_uuid": null,
+      "job_tokens": null
+    },
+    {
+      "t": 1797373929.4453378,
+      "database_status": null,
+      "job_status": null,
+      "job_phase": null,
+      "job_uuid": null,
+      "job_tokens": null
+    },
+    {
+      "t": 1797373940.4303355,
+      "database_status": null,
+      "job_status": null,
+      "job_phase": null,
+      "job_uuid": null,
+      "job_tokens": null
+    },
+    {
+      "t": 1797373951.182555,
+      "database_status": null,
+      "job_status": null,
+      "job_phase": null,
+      "job_uuid": null,
+      "job_tokens": null
+    },
+    {
+      "t": 1797373961.9329805,
+      "database_status": null,
+      "job_status": null,
+      "job_phase": null,
+      "job_uuid": null,
+      "job_tokens": null
+    },
+    {
+      "t": 1797373972.635664,
+      "database_status": null,
+      "job_status": null,
+      "job_phase": null,
+      "job_uuid": null,
+      "job_tokens": null
+    },
+    {
+      "t": 1797373983.3716946,
+      "database_status": null,
+      "job_status": null,
+      "job_phase": null,
+      "job_uuid": null,
+      "job_tokens": null
+    },
+    {
+      "t": 1797373994.0489361,
+      "database_status": null,
+      "job_status": null,
+      "job_phase": null,
+      "job_uuid": null,
+      "job_tokens": null
+    },
+    {
+      "t": 1797374004.874177,
+      "database_status": null,
+      "job_status": null,
+      "job_phase": null,
+      "job_uuid": null,
+      "job_tokens": null
+    },
+    {
+      "t": 1797374015.8522663,
+      "database_status": null,
+      "job_status": null,
+      "job_phase": null,
+      "job_uuid": null,
+      "job_tokens": null
+    }
+  ],
+  "started_at": "2026-12-15T22:31:45Z"
+}
