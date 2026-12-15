@@ -1,74 +1,101 @@
 #!/usr/bin/env python3
-"""Monthly cost at three usage levels, from public list prices and measured token counts.
+"""Monthly cost at three usage levels, plus what this experiment cost.
 
-Prices: DigitalOcean pricing docs (docs.digitalocean.com/products/inference/details/pricing/,
-"last verified 12 Dec 2026") and the Managed Databases pricing page for OpenSearch,
-both read on 2026-12-16. Change PRICES if they move.
+Prices: DigitalOcean inference pricing docs
+(docs.digitalocean.com/products/inference/details/pricing/, "last verified 12 Dec 2026")
+and the Managed Databases pricing page for OpenSearch, both read on 2026-12-16.
 
-Token counts per question come from the usage block of the scored run (results/runs.jsonl).
+Token counts per question are the means from the usage block of every successful
+scored answer in results/runs.jsonl, per variant. completion_tokens includes the
+model's reasoning tokens and is billed as output.
+
 Writes results/cost.json.
 """
 import json
+import math
 import statistics
+from datetime import datetime, timezone
 
 from lib import RESULTS
 
 PRICES = {
     "chat_input_per_m": 0.10,      # Claude Haiku 5.5, standard, <= 100K tokens
     "chat_output_per_m": 0.50,
-    "embedding_per_m": 0.02,       # BGE-M3, knowledge base indexing
-    "opensearch_month": 19.60,     # db-s-1vcpu-2gb, 1 node, 40 GiB, the size the KB created
+    "embedding_per_m": 0.02,       # BGE-M3: indexing and query vectorization
+    "opensearch_month": 19.60,     # db-s-1vcpu-2gb, 1 node, 40 GiB: the size the KB created
     "opensearch_hour": 0.02917,
-    "agent": 0.0,                  # "Agent creation is free"
+    "kb_retrieval_tool": 0.0,      # "do not incur additional charges other than ... per-token"
 }
 DAYS = 30
-LEVELS = {
-    "small team, 20 questions a day": 20,
-    "whole engineering org, 200 a day": 200,
-    "busy Slack bot, 2,000 a day": 2000,
-}
+LEVELS = {"20 questions a day": 20, "200 a day": 200, "2,000 a day": 2000}
+TOKENS_PER_QUERY = 30              # a question is 15-35 tokens; the tool may search 2-4 times
 
 runs = [json.loads(l) for l in (RESULTS / "runs.jsonl").read_text().splitlines()]
-ok = [r for r in runs if r["status"] == 200 and r.get("usage")]
-pin = [r["usage"]["prompt_tokens"] for r in ok]
-pout = [r["usage"]["completion_tokens"] for r in ok]
 setup = json.loads((RESULTS / "setup.json").read_text())
-index_tokens = next((int(s.get("total_tokens") or 0) for s in setup["steps"]
-                     if s["name"] == "wait_for_indexing"), 0)
+index_tokens = int(next(s for s in setup["steps"] if s["name"] == "wait_for_indexing")["total_tokens"])
 
-per_q = (statistics.mean(pin) * PRICES["chat_input_per_m"]
-         + statistics.mean(pout) * PRICES["chat_output_per_m"]) / 1e6
-# Re-indexing every runbook once a week is an upper bound; DO indexes only changed files.
-reindex_month = index_tokens * 4.35 * PRICES["embedding_per_m"] / 1e6
 
-levels = {}
-for name, per_day in LEVELS.items():
-    q = per_day * DAYS
-    tokens_cost = q * per_q
-    total = tokens_cost + PRICES["opensearch_month"] + reindex_month
-    levels[name] = {
-        "questions_per_month": q,
-        "model_tokens": round(tokens_cost, 2),
-        "opensearch": PRICES["opensearch_month"],
-        "reindex_weekly": round(reindex_month, 4),
-        "total": round(total, 2),
-        "opensearch_share": round(PRICES["opensearch_month"] / total, 3),
+def token_cost(pin, pout):
+    return (pin * PRICES["chat_input_per_m"] + pout * PRICES["chat_output_per_m"]) / 1e6
+
+
+variants = {}
+for v in sorted({r["variant"] for r in runs}):
+    ok = [r for r in runs if r["variant"] == v and r["status"] == 200 and r.get("usage")]
+    pin = [r["usage"]["prompt_tokens"] for r in ok]
+    pout = [r["usage"]["completion_tokens"] for r in ok]
+    lookups = [len(r.get("tool_calls") or []) or 1 for r in ok]
+    per_q = (token_cost(statistics.mean(pin), statistics.mean(pout))
+             + statistics.mean(lookups) * TOKENS_PER_QUERY * PRICES["embedding_per_m"] / 1e6)
+    levels = {}
+    for name, per_day in LEVELS.items():
+        q = per_day * DAYS
+        tokens = q * per_q
+        total = tokens + PRICES["opensearch_month"]
+        levels[name] = {"questions": q, "model_and_query_tokens": round(tokens, 2),
+                        "opensearch": PRICES["opensearch_month"], "total": round(total, 2),
+                        "opensearch_share": round(PRICES["opensearch_month"] / total, 3)}
+    variants[v] = {
+        "answers": len(ok),
+        "prompt_tokens": {"mean": round(statistics.mean(pin)), "median": statistics.median(pin),
+                          "min": min(pin), "max": max(pin)},
+        "completion_tokens": {"mean": round(statistics.mean(pout)), "median": statistics.median(pout),
+                              "min": min(pout), "max": max(pout)},
+        "kb_lookups_per_answer_mean": round(statistics.mean(lookups), 2),
+        "cost_per_question_usd": round(per_q, 6),
+        "cost_per_1000_questions_usd": round(per_q * 1000, 2),
+        "levels": levels,
     }
 
-out = {
-    "prices": PRICES,
-    "measured": {
-        "answers_with_usage": len(ok),
-        "prompt_tokens_mean": round(statistics.mean(pin), 1),
-        "prompt_tokens_median": statistics.median(pin),
-        "prompt_tokens_max": max(pin),
-        "completion_tokens_mean": round(statistics.mean(pout), 1),
-        "completion_tokens_median": statistics.median(pout),
-        "completion_tokens_max": max(pout),
-        "cost_per_question_usd": round(per_q, 6),
-        "indexing_tokens": index_tokens,
-    },
-    "levels": levels,
+# What the experiment itself cost, at list prices.
+all_runs = runs[:]
+disc = RESULTS / "discarded"
+if disc.exists():
+    for f in disc.glob("*.jsonl"):
+        all_runs += [json.loads(l) for l in f.read_text().splitlines()]
+used_in = sum((r.get("usage") or {}).get("prompt_tokens", 0) for r in all_runs)
+used_out = sum((r.get("usage") or {}).get("completion_tokens", 0) for r in all_runs)
+# Hand probes before the scored run (not recorded with usage): 5 kb-tool calls,
+# about 17k input / 750 output tokens each, plus 2 setup answers of the same size.
+probe_in, probe_out = 7 * 17000, 7 * 750
+td = RESULTS / "teardown.json"
+db_created = setup["steps"][[s["name"] for s in setup["steps"]].index("describe")]["database"]["created_at"]
+start = datetime.fromisoformat(db_created.replace("Z", "+00:00"))
+end = (datetime.fromisoformat(json.loads(td.read_text())["finished"].replace("Z", "+00:00"))
+       if td.exists() else datetime.now(timezone.utc))
+db_hours = (end - start).total_seconds() / 3600
+experiment = {
+    "chat_tokens_in": used_in + probe_in, "chat_tokens_out": used_out + probe_out,
+    "chat_usd": round(token_cost(used_in + probe_in, used_out + probe_out), 4),
+    "indexing_tokens": index_tokens,
+    "indexing_usd": round(index_tokens * PRICES["embedding_per_m"] / 1e6, 6),
+    "opensearch_hours": round(db_hours, 2),
+    "opensearch_usd_hours_rounded_up": round(math.ceil(db_hours) * PRICES["opensearch_hour"], 4),
+    "teardown_recorded": td.exists(),
 }
+experiment["total_usd"] = round(experiment["chat_usd"] + experiment["indexing_usd"]
+                                + experiment["opensearch_usd_hours_rounded_up"], 4)
+
+out = {"prices": PRICES, "days_per_month": DAYS, "variants": variants, "experiment": experiment}
 (RESULTS / "cost.json").write_text(json.dumps(out, indent=2))
 print(json.dumps(out, indent=2))

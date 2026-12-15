@@ -32,7 +32,7 @@ from lib import RESULTS, ROOT, http, load_state, now_iso, sha256_files, token
 ROUNDS = int(sys.argv[1]) if len(sys.argv) > 1 else 5
 SEED = 20261218
 MODEL = "anthropic-claude-5.5-haiku"
-MAX_TOKENS = 1200
+MAX_TOKENS = 3000  # 1200 truncated 2 of the first 18 answers: reasoning tokens count against it
 DIY_RESULTS = 3
 INFERENCE = "https://inference.do-ai.run/v1/chat/completions"
 OUT = RESULTS / "runs.jsonl"

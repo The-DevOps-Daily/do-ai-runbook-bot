@@ -158,7 +158,7 @@ def first_answer():
          "messages": [{"role": "system", "content": INSTRUCTION},
                       {"role": "user", "content": "Which runbook covers a full disk?"}],
          "tools": [{"type": "knowledge_base_retrieval", "knowledge_base_id": state["kb_uuid"]}],
-         "tool_choice": "auto", "max_tokens": 1200},
+         "tool_choice": "auto", "max_tokens": 3000},
         {"Authorization": f"Bearer {key}", "Content-Type": "application/json"}, timeout=180)
     if st != 200:
         sys.exit(f"first answer failed: HTTP {st} {str(body)[:300]}")
