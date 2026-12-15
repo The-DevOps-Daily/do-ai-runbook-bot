@@ -43,3 +43,16 @@ Both are scored with the same rubric.
 2. A person reads every answer the auto-scorer did not mark `correct`, every out-of-scope answer,
    and every round-1 answer of both variants, and records any change with a reason in `results/hand-review.json`.
    The final numbers use the hand-reviewed label. Both are published.
+
+## Added after the run (hand review rule)
+
+The regex pass cannot see step order or invented steps. During the hand review we used this rule,
+and wrote it down here after the run:
+
+- **wrong** also covers an answer whose steps break a runbook rule, even if every required fact is
+  present (for example rolling the app back before checking for an irreversible migration).
+- **partial** also covers an answer that is right but adds one line that names the wrong team to
+  page, invents a fact about the situation, or adds an instruction no runbook gives that matters in
+  an incident.
+
+Three labels went down under this rule; see `results/hand-review.json`.
