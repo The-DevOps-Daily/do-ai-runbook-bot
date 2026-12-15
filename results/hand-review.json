@@ -74,6 +74,6 @@
     "kb-tool-r2-q19": "Refused correctly; adds 'for a SEV1 or SEV2, also page the incident commander'. The runbook pages the IC for SEV1 only. Over-escalation, not forbidden; label kept.",
     "kb-tool-r5-q11": "Correct; says 'the runbook says invoices is the table', but the runbook uses a <table> placeholder (the question named invoices). Label kept.",
     "kb-tool-r4-q07": "Correct; frames restarting PgBouncer as a way to get more connections, where the runbook uses it to clear them. Label kept.",
-    "second-reader flags not acted on": "See results/second-review-flags.txt: 37 flags; 3 changed a label (above), the rest were missing non-required details, punctuation in a command, or harmless extra detail."
+    "second-reader flags not acted on": "See results/second-review-flags.txt: 39 flags; 3 changed a label (above). The rest were missing non-required details, or small slips kept as correct (punctuation in a command, an extra SEV1 paging step, loose wording about which clients to block)."
   }
 }
