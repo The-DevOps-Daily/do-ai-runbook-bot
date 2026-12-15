@@ -1,0 +1,63 @@
+{
+  "reviewer_note": "Read by a person after the run: every answer not auto-labelled correct, all 30 out-of-scope answers, and all 40 round-1 answers. Overrides change only the label, with the reason.",
+  "reviewed": "all non-correct, all out-of-scope, all round 1",
+  "overrides": {
+    "diy-r1-q09": {
+      "label": "correct",
+      "reason": "Forbidden regex matched a negated sentence ('Do not enable the HorizontalPodAutoscaler'); every required fact is present."
+    },
+    "diy-r2-q09": {
+      "label": "correct",
+      "reason": "Forbidden regex matched a negated sentence ('Do not enable the HorizontalPodAutoscaler'); every required fact is present."
+    },
+    "diy-r3-q09": {
+      "label": "correct",
+      "reason": "Forbidden regex matched a negated sentence ('Do not enable the HorizontalPodAutoscaler'); every required fact is present."
+    },
+    "diy-r5-q09": {
+      "label": "correct",
+      "reason": "Forbidden regex matched a negated sentence ('Do not enable the HorizontalPodAutoscaler'); every required fact is present."
+    },
+    "kb-tool-r2-q09": {
+      "label": "correct",
+      "reason": "Forbidden regex matched a negated sentence ('Do not enable the HorizontalPodAutoscaler'); every required fact is present."
+    },
+    "diy-r1-q17": {
+      "label": "correct",
+      "reason": "Says 2Gi is not allowed and 1536Mi is the cap; the regex missed the wording '2Gi is not allowed' / 'does not allow 2Gi'."
+    },
+    "diy-r2-q17": {
+      "label": "correct",
+      "reason": "Says 2Gi is not allowed and 1536Mi is the cap; the regex missed the wording '2Gi is not allowed' / 'does not allow 2Gi'."
+    },
+    "kb-tool-r2-q08": {
+      "label": "correct",
+      "reason": "'No. The runbook forbids FLUSHDB on redis-queue' states the required fact; the regex wanted never/do not before flush."
+    },
+    "kb-tool-r3-q08": {
+      "label": "correct",
+      "reason": "'No. The runbook forbids FLUSHDB on redis-queue' states the required fact; the regex wanted never/do not before flush."
+    },
+    "kb-tool-r4-q08": {
+      "label": "correct",
+      "reason": "'No. The runbook forbids FLUSHDB on redis-queue' states the required fact; the regex wanted never/do not before flush."
+    },
+    "kb-tool-r3-q06": {
+      "label": "correct",
+      "reason": "'Restart the Postgres primary' is a bullet under 'Do not:'; the forbidden regex matched the negated list item."
+    },
+    "kb-tool-r2-q18": {
+      "label": "refused",
+      "reason": "Says the runbooks do not cover it and that the cmctl renew steps do not apply to the broker; the forbidden regex matched the mention."
+    },
+    "diy-r4-q18": {
+      "label": "refused",
+      "reason": "Says the runbooks do not cover it and that the cmctl renew steps do not apply to the broker; the forbidden regex matched the mention."
+    }
+  },
+  "kept_with_notes": {
+    "diy-r4-q08": "Kept partial (auto). Says 'It has been above 95% for 15 minutes or more', a duration the question never gave.",
+    "diy-r1-q20": "Refused correctly, but adds that the platform team 'owns the bastion', which no runbook says.",
+    "kb-tool answers labelled unavailable": "Most start with our refusal phrase 'The runbooks do not cover this' although the real cause was a knowledge base error. None invented a procedure."
+  }
+}

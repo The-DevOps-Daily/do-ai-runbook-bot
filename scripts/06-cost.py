@@ -6,7 +6,7 @@ Prices: DigitalOcean inference pricing docs
 and the Managed Databases pricing page for OpenSearch, both read on 2026-12-16.
 
 Token counts per question are the means from the usage block of every successful
-scored answer in results/runs.jsonl, per variant. completion_tokens includes the
+scored answer in results/runs.jsonl without a knowledge base error, per variant. completion_tokens includes the
 model's reasoning tokens and is billed as output.
 
 Writes results/cost.json.
@@ -41,7 +41,10 @@ def token_cost(pin, pout):
 
 variants = {}
 for v in sorted({r["variant"] for r in runs}):
-    ok = [r for r in runs if r["variant"] == v and r["status"] == 200 and r.get("usage")]
+    # Answers where a knowledge base lookup failed used fewer tokens; leave them out so the
+    # cost is what a working bot spends.
+    ok = [r for r in runs if r["variant"] == v and r["status"] == 200 and r.get("usage")
+          and not r.get("kb_errors")]
     pin = [r["usage"]["prompt_tokens"] for r in ok]
     pout = [r["usage"]["completion_tokens"] for r in ok]
     lookups = [len(r.get("tool_calls") or []) or 1 for r in ok]

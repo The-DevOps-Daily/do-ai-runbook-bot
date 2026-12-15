@@ -1,0 +1,62 @@
+{
+  "diy": {
+    "all": {
+      "n": 100,
+      "p50": 4072,
+      "p95": 6579,
+      "min": 1957,
+      "max": 31149
+    },
+    "retrieve_only": {
+      "n": 100,
+      "p50": 733,
+      "p95": 961,
+      "min": 591,
+      "max": 1371
+    },
+    "chat_only": {
+      "n": 100,
+      "p50": 3355,
+      "p95": 5754,
+      "min": 1264,
+      "max": 30522
+    },
+    "refused_http_attempts": 0
+  },
+  "kb-tool": {
+    "all": {
+      "n": 100,
+      "p50": 6536,
+      "p95": 14785,
+      "min": 3554,
+      "max": 39986
+    },
+    "no_kb_errors": {
+      "n": 67,
+      "p50": 5949,
+      "p95": 7890,
+      "min": 3554,
+      "max": 27796
+    },
+    "with_kb_errors": {
+      "n": 33,
+      "p50": 8829,
+      "p95": 23722,
+      "min": 5842,
+      "max": 39986
+    },
+    "lookups_per_answer_without_errors": {
+      "mean": 1.82,
+      "min": 1,
+      "max": 2
+    },
+    "tool_calls_total": 251,
+    "tool_calls_failed": 128,
+    "num_results_requested": [
+      3,
+      5,
+      10
+    ],
+    "refused_http_attempts": 0
+  }
+}

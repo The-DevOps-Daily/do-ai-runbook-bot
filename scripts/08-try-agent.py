@@ -8,7 +8,7 @@ results/agent-create-403.json.
 
 If it works for you, the script prints the agent endpoint URL. Create an endpoint
 access key in the control panel (or POST /v2/gen-ai/agents/{uuid}/api_keys) and
-call <url>/api/v1/chat/completions. 06-teardown.py deletes the agent.
+call <url>/api/v1/chat/completions. 07-teardown.py deletes the agent.
 """
 import json
 import sys
@@ -16,7 +16,7 @@ import sys
 from lib import PREFIX, REGION, ROOT, do, load_state, save_state
 
 CHAT_MODEL_UUID = "c64c95f5-c369-11f1-aee4-4e013e2ddde4"  # Claude Haiku 5.5
-project_id = sys.argv[1] if len(sys.argv) > 1 else sys.exit("usage: 07-try-agent.py <project-id>")
+project_id = sys.argv[1] if len(sys.argv) > 1 else sys.exit("usage: 08-try-agent.py <project-id>")
 state = load_state()
 s, d = do("POST", "/v2/gen-ai/agents", {
     "name": f"{PREFIX}runbook-bot",

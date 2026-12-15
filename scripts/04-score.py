@@ -73,7 +73,7 @@ for r in runs:
         continue
     label, found, forbidden, refused = auto_label(q, r["answer"] or "")
     calls = r.get("tool_calls") or []
-    if r.get("kb_errors") and not any(c.get("results") for c in calls) and not found:
+    if r.get("kb_errors") and not any(c.get("results") for c in calls):
         label = "unavailable"
     key = f"{r['variant']}-r{r['round']}-{r['qid']}"
     ov = hand["overrides"].get(key)

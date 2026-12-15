@@ -7,7 +7,7 @@ for the database and the indexing job -> first answer through serverless
 inference with the knowledge_base_retrieval tool.
 
 An agent on top of the knowledge base was the original plan; agent creation
-returned 403 on our account (results/agent-create-403.json, scripts/07-try-agent.py).
+returned 403 on our account (results/agent-create-403.json, scripts/08-try-agent.py).
 
 Writes results/setup.json (timings and resource IDs, no secrets) and
 .state/state.json (IDs, mode 600).

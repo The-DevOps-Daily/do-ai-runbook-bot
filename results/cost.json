@@ -1,0 +1,106 @@
+{
+  "prices": {
+    "chat_input_per_m": 0.1,
+    "chat_output_per_m": 0.5,
+    "embedding_per_m": 0.02,
+    "opensearch_month": 19.6,
+    "opensearch_hour": 0.02917,
+    "kb_retrieval_tool": 0.0
+  },
+  "days_per_month": 30,
+  "variants": {
+    "diy": {
+      "answers": 100,
+      "prompt_tokens": {
+        "mean": 2000,
+        "median": 1983.5,
+        "min": 1759,
+        "max": 2330
+      },
+      "completion_tokens": {
+        "mean": 596,
+        "median": 630.5,
+        "min": 108,
+        "max": 1271
+      },
+      "kb_lookups_per_answer_mean": 1,
+      "cost_per_question_usd": 0.000499,
+      "cost_per_1000_questions_usd": 0.5,
+      "levels": {
+        "20 questions a day": {
+          "questions": 600,
+          "model_and_query_tokens": 0.3,
+          "opensearch": 19.6,
+          "total": 19.9,
+          "opensearch_share": 0.985
+        },
+        "200 a day": {
+          "questions": 6000,
+          "model_and_query_tokens": 2.99,
+          "opensearch": 19.6,
+          "total": 22.59,
+          "opensearch_share": 0.868
+        },
+        "2,000 a day": {
+          "questions": 60000,
+          "model_and_query_tokens": 29.91,
+          "opensearch": 19.6,
+          "total": 49.51,
+          "opensearch_share": 0.396
+        }
+      }
+    },
+    "kb-tool": {
+      "answers": 67,
+      "prompt_tokens": {
+        "mean": 14160,
+        "median": 16246,
+        "min": 5360,
+        "max": 23584
+      },
+      "completion_tokens": {
+        "mean": 816,
+        "median": 800,
+        "min": 337,
+        "max": 1278
+      },
+      "kb_lookups_per_answer_mean": 1.82,
+      "cost_per_question_usd": 0.001825,
+      "cost_per_1000_questions_usd": 1.82,
+      "levels": {
+        "20 questions a day": {
+          "questions": 600,
+          "model_and_query_tokens": 1.09,
+          "opensearch": 19.6,
+          "total": 20.69,
+          "opensearch_share": 0.947
+        },
+        "200 a day": {
+          "questions": 6000,
+          "model_and_query_tokens": 10.95,
+          "opensearch": 19.6,
+          "total": 30.55,
+          "opensearch_share": 0.642
+        },
+        "2,000 a day": {
+          "questions": 60000,
+          "model_and_query_tokens": 109.5,
+          "opensearch": 19.6,
+          "total": 129.1,
+          "opensearch_share": 0.152
+        }
+      }
+    }
+  },
+  "experiment": {
+    "chat_tokens_in": 1619650,
+    "chat_tokens_out": 162917,
+    "chat_usd": 0.2434,
+    "indexing_tokens": 6356,
+    "indexing_usd": 0.000127,
+    "opensearch_hours": 0.78,
+    "opensearch_usd_hours_rounded_up": 0.0292,
+    "teardown_recorded": false,
+    "total_usd": 0.2727
+  }
+}
