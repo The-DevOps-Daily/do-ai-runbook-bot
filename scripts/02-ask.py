@@ -93,9 +93,11 @@ def kb_tool(q, refused):
         except (json.JSONDecodeError, TypeError):
             out_j = None
         results = (out_j or {}).get("results") if isinstance(out_j, dict) else None
-        if results is None:
-            errors.append(str(out)[:300])
-        else:
+        if results is None or tu.get("status") != "completed":
+            raw = {k: v for k, v in tu.items() if k != "output"}
+            raw["output_head"] = str(out)[:300]
+            errors.append(raw)
+        if results:
             files += [((r.get("metadata") or {}).get("item_name")) for r in results]
         calls.append({"query": args.get("query"), "num_results": args.get("num_results"),
                       "status": tu.get("status"), "results": len(results or [])})
