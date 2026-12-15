@@ -1,0 +1,162 @@
+{
+  "data_sources_status": 200,
+  "data_sources": [
+    {
+      "file": "01-disk-full.md",
+      "bytes": "1795",
+      "chunking_algorithm": "CHUNKING_ALGORITHM_SECTION_BASED",
+      "chunking_options": {
+        "max_chunk_size": 1024
+      }
+    },
+    {
+      "file": "02-tls-cert-expiry.md",
+      "bytes": "1601",
+      "chunking_algorithm": "CHUNKING_ALGORITHM_SECTION_BASED",
+      "chunking_options": {
+        "max_chunk_size": 1024
+      }
+    },
+    {
+      "file": "03-failed-deploy-rollback.md",
+      "bytes": "1603",
+      "chunking_algorithm": "CHUNKING_ALGORITHM_SECTION_BASED",
+      "chunking_options": {
+        "max_chunk_size": 1024
+      }
+    },
+    {
+      "file": "04-postgres-connection-exhaustion.md",
+      "bytes": "2021",
+      "chunking_algorithm": "CHUNKING_ALGORITHM_SECTION_BASED",
+      "chunking_options": {
+        "max_chunk_size": 1024
+      }
+    },
+    {
+      "file": "05-redis-memory-pressure.md",
+      "bytes": "1781",
+      "chunking_algorithm": "CHUNKING_ALGORITHM_SECTION_BASED",
+      "chunking_options": {
+        "max_chunk_size": 1024
+      }
+    },
+    {
+      "file": "06-queue-backlog.md",
+      "bytes": "1534",
+      "chunking_algorithm": "CHUNKING_ALGORITHM_SECTION_BASED",
+      "chunking_options": {
+        "max_chunk_size": 1024
+      }
+    },
+    {
+      "file": "07-high-5xx-edge.md",
+      "bytes": "1575",
+      "chunking_algorithm": "CHUNKING_ALGORITHM_SECTION_BASED",
+      "chunking_options": {
+        "max_chunk_size": 1024
+      }
+    },
+    {
+      "file": "08-oncall-escalation.md",
+      "bytes": "1507",
+      "chunking_algorithm": "CHUNKING_ALGORITHM_SECTION_BASED",
+      "chunking_options": {
+        "max_chunk_size": 1024
+      }
+    },
+    {
+      "file": "09-postgres-backup-restore.md",
+      "bytes": "1463",
+      "chunking_algorithm": "CHUNKING_ALGORITHM_SECTION_BASED",
+      "chunking_options": {
+        "max_chunk_size": 1024
+      }
+    },
+    {
+      "file": "10-dns-changes.md",
+      "bytes": "1224",
+      "chunking_algorithm": "CHUNKING_ALGORITHM_SECTION_BASED",
+      "chunking_options": {
+        "max_chunk_size": 1024
+      }
+    },
+    {
+      "file": "11-node-not-ready.md",
+      "bytes": "1562",
+      "chunking_algorithm": "CHUNKING_ALGORITHM_SECTION_BASED",
+      "chunking_options": {
+        "max_chunk_size": 1024
+      }
+    },
+    {
+      "file": "12-secret-rotation.md",
+      "bytes": "1418",
+      "chunking_algorithm": "CHUNKING_ALGORITHM_SECTION_BASED",
+      "chunking_options": {
+        "max_chunk_size": 1024
+      }
+    },
+    {
+      "file": "13-payrail-webhook-failures.md",
+      "bytes": "1606",
+      "chunking_algorithm": "CHUNKING_ALGORITHM_SECTION_BASED",
+      "chunking_options": {
+        "max_chunk_size": 1024
+      }
+    },
+    {
+      "file": "14-invoice-batch-cronjob.md",
+      "bytes": "1414",
+      "chunking_algorithm": "CHUNKING_ALGORITHM_SECTION_BASED",
+      "chunking_options": {
+        "max_chunk_size": 1024
+      }
+    },
+    {
+      "file": "15-oomkilled-pods.md",
+      "bytes": "1392",
+      "chunking_algorithm": "CHUNKING_ALGORITHM_SECTION_BASED",
+      "chunking_options": {
+        "max_chunk_size": 1024
+      }
+    }
+  ],
+  "retrieve_status": 200,
+  "total_results": 15,
+  "results_returned": 15,
+  "chunks_per_file": {
+    "01-disk-full.md": 1,
+    "02-tls-cert-expiry.md": 1,
+    "03-failed-deploy-rollback.md": 1,
+    "04-postgres-connection-exhaustion.md": 1,
+    "05-redis-memory-pressure.md": 1,
+    "06-queue-backlog.md": 1,
+    "07-high-5xx-edge.md": 1,
+    "08-oncall-escalation.md": 1,
+    "09-postgres-backup-restore.md": 1,
+    "10-dns-changes.md": 1,
+    "11-node-not-ready.md": 1,
+    "12-secret-rotation.md": 1,
+    "13-payrail-webhook-failures.md": 1,
+    "14-invoice-batch-cronjob.md": 1,
+    "15-oomkilled-pods.md": 1
+  },
+  "chunk_chars": [
+    1162,
+    1302,
+    1319,
+    1346,
+    1364,
+    1401,
+    1457,
+    1471,
+    1477,
+    1512,
+    1513,
+    1517,
+    1644,
+    1698,
+    1870
+  ]
+}

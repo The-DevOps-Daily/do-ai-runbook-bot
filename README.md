@@ -29,15 +29,20 @@ python3 08-try-agent.py <project> # optional: an agent on top (returned 403 on o
 
 Python 3.11, standard library only. The token is read from the environment, never from argv.
 
+New runs write to `results-local/` so they never mix with ours. Our published runs are in
+`results/`; to re-score or re-cost them, run the scripts with `RESULTS_DIR=results`.
+
 **Run `07-teardown.py` when you are done.** The knowledge base creates a Managed OpenSearch
-database that bills by the hour, and deleting the knowledge base does not delete it.
+database that bills by the hour, and deleting the knowledge base does not delete it. The script
+deletes that database only when `01-setup.py` recorded that DigitalOcean created it for this
+knowledge base; a database you passed in yourself is left alone.
 
 Ask one question from the terminal:
 
 ```bash
 export MODEL_ACCESS_KEY=... KB_UUID=...   # KB_UUID is in .state/state.json after 01-setup.py
-./ask.py "redis-queue is at 96% memory, can I FLUSHDB it?"          # kb-tool
-DIGITALOCEAN_TOKEN=... ./ask.py --diy "redis-queue is at 96% memory, can I FLUSHDB it?"
+python3 ask.py "redis-queue is at 96% memory, can I FLUSHDB it?"          # kb-tool
+DIGITALOCEAN_TOKEN=... python3 ask.py --diy "redis-queue is at 96% memory, can I FLUSHDB it?"
 ```
 
 ## Files
@@ -49,6 +54,7 @@ DIGITALOCEAN_TOKEN=... ./ask.py --diy "redis-queue is at 96% memory, can I FLUSH
 | `questions/questions.json` | 20 questions (17 covered, 3 not covered) with expected answers and regex facts, committed before the first run |
 | `questions/rubric.md` | Labels: correct, partial, wrong, refused, unavailable |
 | `results/setup.json` | Per-step timings and every poll |
+| `results/kb-chunks.json` | Chunking settings and chunks per file (one each) |
 | `results/runs.jsonl` | All 200 scored answers with latency, tokens, retrieved files and tool errors |
 | `results/latency.json` | p50/p95 per variant |
 | `results/recheck-*.jsonl` | Later re-checks of the tool vs direct retrieve |

@@ -98,9 +98,9 @@
     "chat_usd": 0.2434,
     "indexing_tokens": 6356,
     "indexing_usd": 0.000127,
-    "opensearch_hours": 0.78,
+    "opensearch_hours": 0.95,
     "opensearch_usd_hours_rounded_up": 0.0292,
-    "teardown_recorded": false,
+    "teardown_verified": false,
     "total_usd": 0.2727
   }
 }

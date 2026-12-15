@@ -14,7 +14,9 @@ import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 STATE = ROOT / ".state" / "state.json"
-RESULTS = ROOT / "results"
+# Published evidence is in results/. New runs go to results-local/ unless RESULTS_DIR says otherwise,
+# so a fresh checkout never mixes its runs with ours. To re-score ours: RESULTS_DIR=results.
+RESULTS = ROOT / os.environ.get("RESULTS_DIR", "results-local")
 API = "https://api.digitalocean.com"
 
 PREFIX = "dd-lab-"
@@ -81,6 +83,24 @@ def sha256_files(paths):
         h.update(p.encode())
         h.update(pathlib.Path(p).read_bytes())
     return h.hexdigest()[:16]
+
+
+def run_stamp():
+    """The stamp 02-ask.py writes: questions, instruction and the runner itself."""
+    return sha256_files([ROOT / "questions" / "questions.json",
+                         ROOT / "config" / "agent-instruction.txt",
+                         ROOT / "scripts" / "02-ask.py"])
+
+
+def check_stamp(runs):
+    stamps = {r["stamp"] for r in runs}
+    if len(stamps) != 1:
+        sys.exit(f"runs hold {len(stamps)} stamps; refusing to mix runs")
+    stamp = next(iter(stamps))
+    if stamp != run_stamp():
+        print(f"warning: runs were stamped {stamp}, current inputs hash to {run_stamp()} "
+              "(the inputs changed, or the repo sits at a different path)", file=sys.stderr)
+    return stamp
 
 
 def now_iso():

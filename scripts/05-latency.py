@@ -8,7 +8,7 @@ the request failed. Writes results/latency.json.
 import json
 import math
 
-from lib import RESULTS
+from lib import RESULTS, check_stamp
 
 
 def pct(xs, p):
@@ -22,6 +22,7 @@ def summary(xs):
 
 
 runs = [json.loads(l) for l in (RESULTS / "runs.jsonl").read_text().splitlines()]
+check_stamp(runs)
 out = {}
 for v in sorted({r["variant"] for r in runs}):
     ok = [r for r in runs if r["variant"] == v and r["status"] == 200]

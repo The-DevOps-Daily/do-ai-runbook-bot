@@ -16,7 +16,7 @@ import math
 import statistics
 from datetime import datetime, timezone
 
-from lib import RESULTS
+from lib import RESULTS, check_stamp
 
 PRICES = {
     "chat_input_per_m": 0.10,      # Claude Haiku 5.5, standard, <= 100K tokens
@@ -31,6 +31,7 @@ LEVELS = {"20 questions a day": 20, "200 a day": 200, "2,000 a day": 2000}
 TOKENS_PER_QUERY = 30              # a question is 15-35 tokens; the tool may search 2-4 times
 
 runs = [json.loads(l) for l in (RESULTS / "runs.jsonl").read_text().splitlines()]
+check_stamp(runs)
 setup = json.loads((RESULTS / "setup.json").read_text())
 index_tokens = int(next(s for s in setup["steps"] if s["name"] == "wait_for_indexing")["total_tokens"])
 
@@ -84,8 +85,10 @@ probe_in, probe_out = 7 * 17000, 7 * 750
 td = RESULTS / "teardown.json"
 db_created = setup["steps"][[s["name"] for s in setup["steps"]].index("describe")]["database"]["created_at"]
 start = datetime.fromisoformat(db_created.replace("Z", "+00:00"))
-end = (datetime.fromisoformat(json.loads(td.read_text())["finished"].replace("Z", "+00:00"))
-       if td.exists() else datetime.now(timezone.utc))
+tdj = json.loads(td.read_text()) if td.exists() else {}
+# Bill until the teardown that verified the database is gone; until now if there is none.
+end = (datetime.fromisoformat(tdj["finished"].replace("Z", "+00:00"))
+       if tdj.get("all_gone") else datetime.now(timezone.utc))
 db_hours = (end - start).total_seconds() / 3600
 experiment = {
     "chat_tokens_in": used_in + probe_in, "chat_tokens_out": used_out + probe_out,
@@ -94,7 +97,7 @@ experiment = {
     "indexing_usd": round(index_tokens * PRICES["embedding_per_m"] / 1e6, 6),
     "opensearch_hours": round(db_hours, 2),
     "opensearch_usd_hours_rounded_up": round(math.ceil(db_hours) * PRICES["opensearch_hour"], 4),
-    "teardown_recorded": td.exists(),
+    "teardown_verified": bool(tdj.get("all_gone")),
 }
 experiment["total_usd"] = round(experiment["chat_usd"] + experiment["indexing_usd"]
                                 + experiment["opensearch_usd_hours_rounded_up"], 4)

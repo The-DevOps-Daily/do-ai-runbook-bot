@@ -12,16 +12,14 @@ import re
 import statistics
 import sys
 
-from lib import RESULTS, ROOT
+from lib import RESULTS, ROOT, check_stamp
 
 REFUSAL = re.compile(r"(runbooks? (do|does) not cover|runbooks? don't cover|not covered by the runbooks|"
                      r"no runbook (covers|for)|isn't covered|is not covered)", re.I)
 
 questions = {q["id"]: q for q in json.loads((ROOT / "questions" / "questions.json").read_text())["questions"]}
 runs = [json.loads(l) for l in (RESULTS / "runs.jsonl").read_text().splitlines()]
-stamps = {r["stamp"] for r in runs}
-if len(stamps) != 1:
-    sys.exit(f"runs.jsonl holds {len(stamps)} stamps; refusing to score mixed runs")
+stamp = check_stamp(runs)
 hand_path = RESULTS / "hand-review.json"
 hand = json.loads(hand_path.read_text()) if hand_path.exists() else {"reviewed": [], "overrides": {}}
 
@@ -95,7 +93,7 @@ def counts(rows, field):
     return dict(collections.Counter(x[field] for x in rows))
 
 
-summary = {"stamp": stamps.pop(), "answers": len(scored), "self_test_failures": self_test(),
+summary = {"stamp": stamp, "answers": len(scored), "self_test_failures": self_test(),
            "overrides": len(hand["overrides"]),
            "auto_vs_final_agree": sum(1 for s in scored if s.get("auto_label") == s.get("label")),
            "variants": {}}

@@ -92,6 +92,9 @@ def create_kb():
     kb = d["knowledge_base"]
     state["kb_uuid"] = kb["uuid"]
     state["database_id"] = kb.get("database_id")
+    # We passed no database_id, so DigitalOcean created this database for the KB.
+    # 07-teardown.py deletes a database only when this flag is set.
+    state["database_created_by_setup"] = True
     return kb, {"kb_uuid": kb["uuid"], "database_id": kb.get("database_id")}
 
 

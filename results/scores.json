@@ -3,8 +3,8 @@
     "stamp": "4224cea80cfca78a",
     "answers": 200,
     "self_test_failures": [],
-    "overrides": 13,
-    "auto_vs_final_agree": 187,
+    "overrides": 16,
+    "auto_vs_final_agree": 184,
     "variants": {
       "diy": {
         "answers": 100,
@@ -16,8 +16,9 @@
             "wrong": 4
           },
           "final": {
-            "correct": 84,
-            "partial": 1
+            "correct": 82,
+            "wrong": 1,
+            "partial": 2
           }
         },
         "out": {
@@ -44,8 +45,9 @@
             "wrong": 2
           },
           "final": {
-            "correct": 57,
-            "unavailable": 28
+            "correct": 56,
+            "unavailable": 28,
+            "partial": 1
           }
         },
         "out": {
@@ -116,7 +118,7 @@
       "q04": {
         "diy": [
           "correct",
-          "correct",
+          "wrong",
           "correct",
           "correct",
           "correct"
@@ -278,7 +280,7 @@
           "correct",
           "correct",
           "correct",
-          "correct",
+          "partial",
           "correct"
         ],
         "kb-tool": [
@@ -300,7 +302,7 @@
         "kb-tool": [
           "correct",
           "unavailable",
-          "correct",
+          "partial",
           "correct",
           "unavailable"
         ]
@@ -1701,8 +1703,8 @@
       "variant": "diy",
       "scope": "in",
       "auto_label": "correct",
-      "label": "correct",
-      "override_reason": null,
+      "label": "wrong",
+      "override_reason": "Rolls the app back first (step 3) and only checks for an irreversible migration at step 6. The runbook says never roll back past an irreversible migration, so the check must come first.",
       "found": [
         "yes, threshold is 2% for 5 minutes",
         "pause auto-sync first",
@@ -2595,8 +2597,8 @@
       "variant": "kb-tool",
       "scope": "in",
       "auto_label": "correct",
-      "label": "correct",
-      "override_reason": null,
+      "label": "partial",
+      "override_reason": "Recovery steps correct, but for the SEV1 case it says to page the primary on-call (Quill Prod); the escalation runbook says SEV1 pages the incident commander (Quill IC).",
       "found": [
         "retries only for 72 hours",
         "quill-admin payrail reconcile"
@@ -3800,8 +3802,8 @@
       "variant": "diy",
       "scope": "in",
       "auto_label": "correct",
-      "label": "correct",
-      "override_reason": null,
+      "label": "partial",
+      "override_reason": "Required facts present, but adds an instruction no runbook gives: ask the developer to leave the leaked secret visible in the public channel until Security says otherwise.",
       "found": [
         "page Quill Security",
         "rotate within 1 hour"

@@ -1,6 +1,6 @@
 {
-  "reviewer_note": "Read by a person after the run: every answer not auto-labelled correct, all 30 out-of-scope answers, and all 40 round-1 answers. Overrides change only the label, with the reason.",
-  "reviewed": "all non-correct, all out-of-scope, all round 1",
+  "reviewer_note": "Pass 1 (person): every answer not auto-labelled correct, all 30 out-of-scope answers, all 40 round-1 answers (95 answers). Pass 2 (second reader, codex, read-only): the other 105 auto-correct answers against the runbooks; a person checked every flag. Rule used for overrides: wrong = breaks or contradicts a runbook rule; partial = the core answer is right but one added line names the wrong team, invents a fact about the situation, or adds an invented instruction with incident impact. Flags about missing details that are not required facts, punctuation, or harmless extra detail did not change a label.",
+  "reviewed": "all 200 answers (95 by a person, 105 by a second reader with every flag checked by a person)",
   "overrides": {
     "diy-r1-q09": {
       "label": "correct",
@@ -53,11 +53,27 @@
     "diy-r4-q18": {
       "label": "refused",
       "reason": "Says the runbooks do not cover it and that the cmctl renew steps do not apply to the broker; the forbidden regex matched the mention."
+    },
+    "diy-r2-q04": {
+      "label": "wrong",
+      "reason": "Rolls the app back first (step 3) and only checks for an irreversible migration at step 6. The runbook says never roll back past an irreversible migration, so the check must come first."
+    },
+    "diy-r4-q14": {
+      "label": "partial",
+      "reason": "Required facts present, but adds an instruction no runbook gives: ask the developer to leave the leaked secret visible in the public channel until Security says otherwise."
+    },
+    "kb-tool-r3-q15": {
+      "label": "partial",
+      "reason": "Recovery steps correct, but for the SEV1 case it says to page the primary on-call (Quill Prod); the escalation runbook says SEV1 pages the incident commander (Quill IC)."
     }
   },
   "kept_with_notes": {
     "diy-r4-q08": "Kept partial (auto). Says 'It has been above 95% for 15 minutes or more', a duration the question never gave.",
     "diy-r1-q20": "Refused correctly, but adds that the platform team 'owns the bastion', which no runbook says.",
-    "kb-tool answers labelled unavailable": "Most start with our refusal phrase 'The runbooks do not cover this' although the real cause was a knowledge base error. None invented a procedure."
+    "kb-tool answers labelled unavailable": "11 of 32 start with our refusal phrase 'The runbooks do not cover this' although the real cause was a knowledge base error. None invented a procedure.",
+    "kb-tool-r2-q19": "Refused correctly; adds 'for a SEV1 or SEV2, also page the incident commander'. The runbook pages the IC for SEV1 only. Over-escalation, not forbidden; label kept.",
+    "kb-tool-r5-q11": "Correct; says 'the runbook says invoices is the table', but the runbook uses a <table> placeholder (the question named invoices). Label kept.",
+    "kb-tool-r4-q07": "Correct; frames restarting PgBouncer as a way to get more connections, where the runbook uses it to clear them. Label kept.",
+    "second-reader flags not acted on": "See results/second-review-flags.txt: 37 flags; 3 changed a label (above), the rest were missing non-required details, punctuation in a command, or harmless extra detail."
   }
 }
