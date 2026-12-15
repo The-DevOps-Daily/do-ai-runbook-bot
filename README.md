@@ -71,15 +71,22 @@ Claude Haiku 5.5, 20 questions x 5 rounds per variant, 15 Dec 2026, `tor1`.
 
 | | diy (retrieve top 3, then answer) | kb-tool (built-in tool) |
 | --- | --- | --- |
-| Covered questions correct | 84 of 85 (1 partial) | 57 of 85 (28 knowledge base unavailable) |
+| Covered questions correct | 82 of 85 (2 partial, 1 wrong) | 56 of 85 (1 partial, 28 knowledge base unavailable) |
 | Not covered, refused | 15 of 15 | 11 of 15 (4 unavailable) |
-| Wrong answers | 0 | 0 |
+| Wrong answers | 1 | 0 |
 | Latency p50 / p95 (n=100) | 4.07 s / 6.58 s | 6.54 s / 14.79 s |
 | Input tokens per answer, mean | 2,000 | 14,160 (answers with no failed search) |
 | Cost per 1,000 questions | $0.50 | $1.82 |
 
 128 of 251 tool searches failed with "Knowledge base is temporarily unavailable"; 100 of 100
-direct retrieve calls in the same 24 minutes succeeded.
+direct retrieve calls in the same 24 minutes succeeded. Two rechecks 20 and 30 minutes later:
+the tool failed 56 of 107 searches, direct retrieve with the same queries succeeded 79 of 79.
+
+Hand review covered all 200 answers (`results/hand-review.json`, `results/second-review-flags.txt`):
+the regex pass alone had diy 78 and kb-tool 52 correct; 13 labels went up, 3 went down.
+
+This run cost about $0.38 at list prices (`results/cost.json`). Every resource was deleted and
+verified gone (`results/teardown.json`).
 
 Monthly cost (30 days, list prices): the OpenSearch database the knowledge base creates is a
 fixed $19.60. Totals: $19.90 / $20.69 at 20 questions a day, $22.59 / $30.55 at 200, $49.51 /

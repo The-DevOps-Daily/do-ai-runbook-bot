@@ -82,6 +82,14 @@ used_out = sum((r.get("usage") or {}).get("completion_tokens", 0) for r in all_r
 # Hand probes before the scored run (not recorded with usage): 5 kb-tool calls,
 # about 17k input / 750 output tokens each, plus 2 setup answers of the same size.
 probe_in, probe_out = 7 * 17000, 7 * 750
+# The two ask.py examples (usage printed in results/ask-examples.txt).
+probe_in, probe_out = probe_in + 2067 + 16488, probe_out + 384 + 822
+# Recheck runs did not record usage: count each at the kb-tool mean from the scored run.
+rechecks = sum(len(f.read_text().splitlines()) for f in RESULTS.glob("recheck-*.jsonl"))
+kb_mean = variants.get("kb-tool", {})
+if rechecks and kb_mean:
+    probe_in += rechecks * kb_mean["prompt_tokens"]["mean"]
+    probe_out += rechecks * kb_mean["completion_tokens"]["mean"]
 td = RESULTS / "teardown.json"
 db_created = setup["steps"][[s["name"] for s in setup["steps"]].index("describe")]["database"]["created_at"]
 start = datetime.fromisoformat(db_created.replace("Z", "+00:00"))
@@ -93,6 +101,9 @@ db_hours = (end - start).total_seconds() / 3600
 experiment = {
     "chat_tokens_in": used_in + probe_in, "chat_tokens_out": used_out + probe_out,
     "chat_usd": round(token_cost(used_in + probe_in, used_out + probe_out), 4),
+    "chat_usd_recorded_usage_only": round(token_cost(used_in, used_out), 4),
+    "chat_usd_estimated_unrecorded": round(token_cost(probe_in, probe_out), 4),
+    "recheck_requests_estimated": rechecks,
     "indexing_tokens": index_tokens,
     "indexing_usd": round(index_tokens * PRICES["embedding_per_m"] / 1e6, 6),
     "opensearch_hours": round(db_hours, 2),

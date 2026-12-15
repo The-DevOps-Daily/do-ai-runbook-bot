@@ -1,0 +1,32 @@
+{
+  "started": "2026-12-15T23:52:21Z",
+  "deletes": [
+    {
+      "what": "knowledge base",
+      "status": 200,
+      "at": "2026-12-15T23:52:22Z"
+    },
+    {
+      "what": "opensearch database",
+      "status": 204,
+      "at": "2026-12-15T23:52:23Z"
+    }
+  ],
+  "verify": {
+    "at": "2026-12-15T23:52:26Z",
+    "get_status": {
+      "knowledge_base": 404,
+      "database": 404
+    },
+    "list_status": [
+      200,
+      200,
+      200
+    ],
+    "agents_with_prefix": [],
+    "knowledge_bases_with_prefix": [],
+    "database_still_listed": []
+  },
+  "finished": "2026-12-15T23:52:26Z",
+  "all_gone": true
+}
