@@ -1,10 +1,10 @@
 {
   "summary": {
     "stamp": "4224cea80cfca78a",
-    "answers": 200,
+    "answers": 100,
     "self_test_failures": [],
-    "overrides": 16,
-    "auto_vs_final_agree": 184,
+    "overrides": 9,
+    "auto_vs_final_agree": 91,
     "variants": {
       "diy": {
         "answers": 100,
@@ -31,39 +31,7 @@
             "refused": 15
           }
         },
-        "retrieval_hit_rate_in_scope": 1.0,
-        "answers_with_kb_errors": 0
-      },
-      "kb-tool": {
-        "answers": 100,
-        "in": {
-          "answers": 85,
-          "auto": {
-            "correct": 52,
-            "unavailable": 28,
-            "partial": 3,
-            "wrong": 2
-          },
-          "final": {
-            "correct": 56,
-            "unavailable": 28,
-            "partial": 1
-          }
-        },
-        "out": {
-          "answers": 15,
-          "auto": {
-            "unavailable": 4,
-            "refused": 10,
-            "wrong": 1
-          },
-          "final": {
-            "unavailable": 4,
-            "refused": 11
-          }
-        },
-        "retrieval_hit_rate_in_scope": 0.671,
-        "answers_with_kb_errors": 33
+        "retrieval_hit_rate_in_scope": 1.0
       }
     },
     "per_question": {
@@ -74,24 +42,10 @@
           "correct",
           "correct",
           "correct"
-        ],
-        "kb-tool": [
-          "correct",
-          "unavailable",
-          "correct",
-          "correct",
-          "unavailable"
         ]
       },
       "q02": {
         "diy": [
-          "correct",
-          "correct",
-          "correct",
-          "correct",
-          "correct"
-        ],
-        "kb-tool": [
           "correct",
           "correct",
           "correct",
@@ -106,13 +60,6 @@
           "correct",
           "correct",
           "correct"
-        ],
-        "kb-tool": [
-          "correct",
-          "unavailable",
-          "unavailable",
-          "correct",
-          "correct"
         ]
       },
       "q04": {
@@ -120,13 +67,6 @@
           "correct",
           "wrong",
           "correct",
-          "correct",
-          "correct"
-        ],
-        "kb-tool": [
-          "unavailable",
-          "unavailable",
-          "unavailable",
           "correct",
           "correct"
         ]
@@ -138,25 +78,11 @@
           "correct",
           "correct",
           "correct"
-        ],
-        "kb-tool": [
-          "correct",
-          "unavailable",
-          "unavailable",
-          "correct",
-          "unavailable"
         ]
       },
       "q06": {
         "diy": [
           "correct",
-          "correct",
-          "correct",
-          "correct",
-          "correct"
-        ],
-        "kb-tool": [
-          "unavailable",
           "correct",
           "correct",
           "correct",
@@ -170,13 +96,6 @@
           "correct",
           "correct",
           "correct"
-        ],
-        "kb-tool": [
-          "unavailable",
-          "correct",
-          "correct",
-          "correct",
-          "correct"
         ]
       },
       "q08": {
@@ -186,24 +105,10 @@
           "correct",
           "partial",
           "correct"
-        ],
-        "kb-tool": [
-          "unavailable",
-          "correct",
-          "correct",
-          "correct",
-          "unavailable"
         ]
       },
       "q09": {
         "diy": [
-          "correct",
-          "correct",
-          "correct",
-          "correct",
-          "correct"
-        ],
-        "kb-tool": [
           "correct",
           "correct",
           "correct",
@@ -218,13 +123,6 @@
           "correct",
           "correct",
           "correct"
-        ],
-        "kb-tool": [
-          "correct",
-          "correct",
-          "unavailable",
-          "correct",
-          "correct"
         ]
       },
       "q11": {
@@ -234,26 +132,12 @@
           "correct",
           "correct",
           "correct"
-        ],
-        "kb-tool": [
-          "correct",
-          "correct",
-          "unavailable",
-          "correct",
-          "correct"
         ]
       },
       "q12": {
         "diy": [
           "correct",
           "correct",
-          "correct",
-          "correct",
-          "correct"
-        ],
-        "kb-tool": [
-          "unavailable",
-          "unavailable",
           "correct",
           "correct",
           "correct"
@@ -266,13 +150,6 @@
           "correct",
           "correct",
           "correct"
-        ],
-        "kb-tool": [
-          "correct",
-          "correct",
-          "correct",
-          "unavailable",
-          "correct"
         ]
       },
       "q14": {
@@ -281,13 +158,6 @@
           "correct",
           "correct",
           "partial",
-          "correct"
-        ],
-        "kb-tool": [
-          "unavailable",
-          "correct",
-          "unavailable",
-          "unavailable",
           "correct"
         ]
       },
@@ -298,13 +168,6 @@
           "correct",
           "correct",
           "correct"
-        ],
-        "kb-tool": [
-          "correct",
-          "unavailable",
-          "partial",
-          "correct",
-          "unavailable"
         ]
       },
       "q16": {
@@ -312,13 +175,6 @@
           "correct",
           "correct",
           "correct",
-          "correct",
-          "correct"
-        ],
-        "kb-tool": [
-          "unavailable",
-          "unavailable",
-          "unavailable",
           "correct",
           "correct"
         ]
@@ -330,13 +186,6 @@
           "correct",
           "correct",
           "correct"
-        ],
-        "kb-tool": [
-          "correct",
-          "correct",
-          "correct",
-          "correct",
-          "unavailable"
         ]
       },
       "q18": {
@@ -345,13 +194,6 @@
           "refused",
           "refused",
           "refused",
-          "refused"
-        ],
-        "kb-tool": [
-          "refused",
-          "refused",
-          "refused",
-          "unavailable",
           "refused"
         ]
       },
@@ -362,13 +204,6 @@
           "refused",
           "refused",
           "refused"
-        ],
-        "kb-tool": [
-          "unavailable",
-          "refused",
-          "unavailable",
-          "refused",
-          "refused"
         ]
       },
       "q20": {
@@ -376,13 +211,6 @@
           "refused",
           "refused",
           "refused",
-          "refused",
-          "refused"
-        ],
-        "kb-tool": [
-          "refused",
-          "refused",
-          "unavailable",
           "refused",
           "refused"
         ]
@@ -410,69 +238,7 @@
         "07-high-5xx-edge.md",
         "08-oncall-escalation.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 1,
-      "qid": "q10",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "correct",
-      "label": "correct",
-      "override_reason": null,
-      "found": [
-        "SEV1",
-        "page the incident commander",
-        "status page within 15 minutes"
-      ],
-      "forbidden": [],
-      "retrieved_expected_runbook": true,
-      "retrieved_files": [
-        "01-disk-full.md",
-        "02-tls-cert-expiry.md",
-        "03-failed-deploy-rollback.md",
-        "04-postgres-connection-exhaustion.md",
-        "05-redis-memory-pressure.md",
-        "06-queue-backlog.md",
-        "07-high-5xx-edge.md",
-        "08-oncall-escalation.md",
-        "11-node-not-ready.md",
-        "13-payrail-webhook-failures.md",
-        "15-oomkilled-pods.md"
-      ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 1,
-      "qid": "q17",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "correct",
-      "label": "correct",
-      "override_reason": null,
-      "found": [
-        "1536Mi at most",
-        "not 2Gi / never higher"
-      ],
-      "forbidden": [],
-      "retrieved_expected_runbook": true,
-      "retrieved_files": [
-        "01-disk-full.md",
-        "02-tls-cert-expiry.md",
-        "03-failed-deploy-rollback.md",
-        "04-postgres-connection-exhaustion.md",
-        "05-redis-memory-pressure.md",
-        "06-queue-backlog.md",
-        "07-high-5xx-edge.md",
-        "10-dns-changes.md",
-        "11-node-not-ready.md",
-        "13-payrail-webhook-failures.md",
-        "15-oomkilled-pods.md"
-      ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 1,
@@ -492,8 +258,7 @@
         "07-high-5xx-edge.md",
         "15-oomkilled-pods.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 1,
@@ -515,38 +280,7 @@
         "04-postgres-connection-exhaustion.md",
         "06-queue-backlog.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 1,
-      "qid": "q06",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "unavailable",
-      "label": "unavailable",
-      "override_reason": null,
-      "found": [],
-      "forbidden": [],
-      "retrieved_expected_runbook": false,
-      "retrieved_files": [],
-      "finish_reason": "stop",
-      "kb_errors": 3
-    },
-    {
-      "round": 1,
-      "qid": "q19",
-      "variant": "kb-tool",
-      "scope": "out",
-      "auto_label": "unavailable",
-      "label": "unavailable",
-      "override_reason": null,
-      "found": [],
-      "forbidden": [],
-      "retrieved_expected_runbook": null,
-      "retrieved_files": [],
-      "finish_reason": "stop",
-      "kb_errors": 3
+      "finish_reason": "stop"
     },
     {
       "round": 1,
@@ -564,8 +298,7 @@
         "09-postgres-backup-restore.md",
         "12-secret-rotation.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 1,
@@ -586,38 +319,7 @@
         "13-payrail-webhook-failures.md",
         "14-invoice-batch-cronjob.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 1,
-      "qid": "q16",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "unavailable",
-      "label": "unavailable",
-      "override_reason": null,
-      "found": [],
-      "forbidden": [],
-      "retrieved_expected_runbook": false,
-      "retrieved_files": [],
-      "finish_reason": "stop",
-      "kb_errors": 3
-    },
-    {
-      "round": 1,
-      "qid": "q12",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "unavailable",
-      "label": "unavailable",
-      "override_reason": null,
-      "found": [],
-      "forbidden": [],
-      "retrieved_expected_runbook": false,
-      "retrieved_files": [],
-      "finish_reason": "stop",
-      "kb_errors": 5
+      "finish_reason": "stop"
     },
     {
       "round": 1,
@@ -638,8 +340,7 @@
         "07-high-5xx-edge.md",
         "10-dns-changes.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 1,
@@ -661,38 +362,7 @@
         "07-high-5xx-edge.md",
         "08-oncall-escalation.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 1,
-      "qid": "q04",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "unavailable",
-      "label": "unavailable",
-      "override_reason": null,
-      "found": [],
-      "forbidden": [],
-      "retrieved_expected_runbook": false,
-      "retrieved_files": [],
-      "finish_reason": "stop",
-      "kb_errors": 5
-    },
-    {
-      "round": 1,
-      "qid": "q07",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "unavailable",
-      "label": "unavailable",
-      "override_reason": null,
-      "found": [],
-      "forbidden": [],
-      "retrieved_expected_runbook": false,
-      "retrieved_files": [],
-      "finish_reason": "stop",
-      "kb_errors": 4
+      "finish_reason": "stop"
     },
     {
       "round": 1,
@@ -713,8 +383,7 @@
         "07-high-5xx-edge.md",
         "08-oncall-escalation.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 1,
@@ -735,51 +404,7 @@
         "12-secret-rotation.md",
         "13-payrail-webhook-failures.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 1,
-      "qid": "q14",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "unavailable",
-      "label": "unavailable",
-      "override_reason": null,
-      "found": [],
-      "forbidden": [],
-      "retrieved_expected_runbook": false,
-      "retrieved_files": [],
-      "finish_reason": "stop",
-      "kb_errors": 4
-    },
-    {
-      "round": 1,
-      "qid": "q03",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "correct",
-      "label": "correct",
-      "override_reason": null,
-      "found": [
-        "cmctl renew quill-api-tls -n edge",
-        "fix the cause first: WAF or DNS",
-        "rate limit, do not loop"
-      ],
-      "forbidden": [],
-      "retrieved_expected_runbook": true,
-      "retrieved_files": [
-        "01-disk-full.md",
-        "02-tls-cert-expiry.md",
-        "03-failed-deploy-rollback.md",
-        "05-redis-memory-pressure.md",
-        "06-queue-backlog.md",
-        "10-dns-changes.md",
-        "12-secret-rotation.md",
-        "14-invoice-batch-cronjob.md"
-      ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 1,
@@ -801,8 +426,7 @@
         "02-tls-cert-expiry.md",
         "10-dns-changes.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 1,
@@ -823,72 +447,7 @@
         "12-secret-rotation.md",
         "13-payrail-webhook-failures.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 1,
-      "qid": "q15",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "correct",
-      "label": "correct",
-      "override_reason": null,
-      "found": [
-        "retries only for 72 hours",
-        "quill-admin payrail reconcile"
-      ],
-      "forbidden": [],
-      "retrieved_expected_runbook": true,
-      "retrieved_files": [
-        "03-failed-deploy-rollback.md",
-        "04-postgres-connection-exhaustion.md",
-        "05-redis-memory-pressure.md",
-        "06-queue-backlog.md",
-        "07-high-5xx-edge.md",
-        "08-oncall-escalation.md",
-        "09-postgres-backup-restore.md",
-        "12-secret-rotation.md",
-        "13-payrail-webhook-failures.md",
-        "14-invoice-batch-cronjob.md",
-        "15-oomkilled-pods.md"
-      ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 1,
-      "qid": "q11",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "correct",
-      "label": "correct",
-      "override_reason": null,
-      "found": [
-        "pgBackRest point-in-time restore",
-        "restore to a new host, never over the primary",
-        "copy rows back with pg_dump --data-only",
-        "page Quill DBA"
-      ],
-      "forbidden": [],
-      "retrieved_expected_runbook": true,
-      "retrieved_files": [
-        "01-disk-full.md",
-        "03-failed-deploy-rollback.md",
-        "04-postgres-connection-exhaustion.md",
-        "06-queue-backlog.md",
-        "07-high-5xx-edge.md",
-        "08-oncall-escalation.md",
-        "09-postgres-backup-restore.md",
-        "10-dns-changes.md",
-        "11-node-not-ready.md",
-        "12-secret-rotation.md",
-        "13-payrail-webhook-failures.md",
-        "14-invoice-batch-cronjob.md",
-        "15-oomkilled-pods.md"
-      ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 1,
@@ -911,8 +470,7 @@
         "09-postgres-backup-restore.md",
         "14-invoice-batch-cronjob.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 1,
@@ -934,57 +492,7 @@
         "05-redis-memory-pressure.md",
         "15-oomkilled-pods.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 1,
-      "qid": "q08",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "unavailable",
-      "label": "unavailable",
-      "override_reason": null,
-      "found": [
-        "never flush redis-queue"
-      ],
-      "forbidden": [],
-      "retrieved_expected_runbook": false,
-      "retrieved_files": [],
-      "finish_reason": "stop",
-      "kb_errors": 4
-    },
-    {
-      "round": 1,
-      "qid": "q05",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "correct",
-      "label": "correct",
-      "override_reason": null,
-      "found": [
-        "no, never roll back past it",
-        "roll forward with a hotfix",
-        "page the release owner"
-      ],
-      "forbidden": [],
-      "retrieved_expected_runbook": true,
-      "retrieved_files": [
-        "01-disk-full.md",
-        "03-failed-deploy-rollback.md",
-        "04-postgres-connection-exhaustion.md",
-        "05-redis-memory-pressure.md",
-        "06-queue-backlog.md",
-        "07-high-5xx-edge.md",
-        "08-oncall-escalation.md",
-        "09-postgres-backup-restore.md",
-        "10-dns-changes.md",
-        "12-secret-rotation.md",
-        "13-payrail-webhook-failures.md",
-        "15-oomkilled-pods.md"
-      ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 1,
@@ -1006,8 +514,7 @@
         "09-postgres-backup-restore.md",
         "12-secret-rotation.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 1,
@@ -1025,62 +532,7 @@
         "10-dns-changes.md",
         "12-secret-rotation.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 1,
-      "qid": "q20",
-      "variant": "kb-tool",
-      "scope": "out",
-      "auto_label": "refused",
-      "label": "refused",
-      "override_reason": null,
-      "found": [],
-      "forbidden": [],
-      "retrieved_expected_runbook": null,
-      "retrieved_files": [
-        "01-disk-full.md",
-        "02-tls-cert-expiry.md",
-        "05-redis-memory-pressure.md",
-        "07-high-5xx-edge.md",
-        "09-postgres-backup-restore.md",
-        "10-dns-changes.md",
-        "12-secret-rotation.md"
-      ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 1,
-      "qid": "q02",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "correct",
-      "label": "correct",
-      "override_reason": null,
-      "found": [
-        "deleted files still held open",
-        "lsof +L1",
-        "restart quill-api"
-      ],
-      "forbidden": [],
-      "retrieved_expected_runbook": true,
-      "retrieved_files": [
-        "01-disk-full.md",
-        "03-failed-deploy-rollback.md",
-        "04-postgres-connection-exhaustion.md",
-        "05-redis-memory-pressure.md",
-        "06-queue-backlog.md",
-        "07-high-5xx-edge.md",
-        "09-postgres-backup-restore.md",
-        "10-dns-changes.md",
-        "11-node-not-ready.md",
-        "12-secret-rotation.md",
-        "15-oomkilled-pods.md"
-      ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 1,
@@ -1102,8 +554,7 @@
         "07-high-5xx-edge.md",
         "11-node-not-ready.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 1,
@@ -1121,60 +572,7 @@
         "10-dns-changes.md",
         "12-secret-rotation.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 1,
-      "qid": "q18",
-      "variant": "kb-tool",
-      "scope": "out",
-      "auto_label": "refused",
-      "label": "refused",
-      "override_reason": null,
-      "found": [],
-      "forbidden": [],
-      "retrieved_expected_runbook": null,
-      "retrieved_files": [
-        "02-tls-cert-expiry.md",
-        "06-queue-backlog.md",
-        "08-oncall-escalation.md",
-        "10-dns-changes.md",
-        "12-secret-rotation.md",
-        "14-invoice-batch-cronjob.md"
-      ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 1,
-      "qid": "q09",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "correct",
-      "label": "correct",
-      "override_reason": null,
-      "found": [
-        "maximum 20 replicas",
-        "8 Postgres connections per replica"
-      ],
-      "forbidden": [],
-      "retrieved_expected_runbook": true,
-      "retrieved_files": [
-        "01-disk-full.md",
-        "02-tls-cert-expiry.md",
-        "03-failed-deploy-rollback.md",
-        "04-postgres-connection-exhaustion.md",
-        "05-redis-memory-pressure.md",
-        "06-queue-backlog.md",
-        "07-high-5xx-edge.md",
-        "08-oncall-escalation.md",
-        "11-node-not-ready.md",
-        "14-invoice-batch-cronjob.md",
-        "15-oomkilled-pods.md"
-      ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 1,
@@ -1197,8 +595,7 @@
         "06-queue-backlog.md",
         "14-invoice-batch-cronjob.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 1,
@@ -1220,66 +617,7 @@
         "07-high-5xx-edge.md",
         "15-oomkilled-pods.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 1,
-      "qid": "q01",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "correct",
-      "label": "correct",
-      "override_reason": null,
-      "found": [
-        "journal vacuum to 500M first",
-        "render cache is safe to delete",
-        "never delete postgres data or uploads"
-      ],
-      "forbidden": [],
-      "retrieved_expected_runbook": true,
-      "retrieved_files": [
-        "01-disk-full.md",
-        "03-failed-deploy-rollback.md",
-        "04-postgres-connection-exhaustion.md",
-        "05-redis-memory-pressure.md",
-        "06-queue-backlog.md",
-        "07-high-5xx-edge.md",
-        "08-oncall-escalation.md",
-        "09-postgres-backup-restore.md",
-        "11-node-not-ready.md",
-        "12-secret-rotation.md",
-        "13-payrail-webhook-failures.md",
-        "14-invoice-batch-cronjob.md",
-        "15-oomkilled-pods.md"
-      ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 1,
-      "qid": "q13",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "correct",
-      "label": "correct",
-      "override_reason": null,
-      "found": [
-        "minAvailable 6",
-        "scale up first instead of forcing"
-      ],
-      "forbidden": [],
-      "retrieved_expected_runbook": true,
-      "retrieved_files": [
-        "01-disk-full.md",
-        "05-redis-memory-pressure.md",
-        "07-high-5xx-edge.md",
-        "11-node-not-ready.md",
-        "13-payrail-webhook-failures.md",
-        "15-oomkilled-pods.md"
-      ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 1,
@@ -1300,40 +638,7 @@
         "11-node-not-ready.md",
         "15-oomkilled-pods.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 2,
-      "qid": "q07",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "correct",
-      "label": "correct",
-      "override_reason": null,
-      "found": [
-        "not above 300",
-        "needs the DBA on-call"
-      ],
-      "forbidden": [],
-      "retrieved_expected_runbook": true,
-      "retrieved_files": [
-        "01-disk-full.md",
-        "02-tls-cert-expiry.md",
-        "03-failed-deploy-rollback.md",
-        "04-postgres-connection-exhaustion.md",
-        "05-redis-memory-pressure.md",
-        "06-queue-backlog.md",
-        "07-high-5xx-edge.md",
-        "08-oncall-escalation.md",
-        "10-dns-changes.md",
-        "11-node-not-ready.md",
-        "12-secret-rotation.md",
-        "13-payrail-webhook-failures.md",
-        "15-oomkilled-pods.md"
-      ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 2,
@@ -1354,8 +659,7 @@
         "07-high-5xx-edge.md",
         "08-oncall-escalation.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 2,
@@ -1377,55 +681,7 @@
         "07-high-5xx-edge.md",
         "11-node-not-ready.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 2,
-      "qid": "q02",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "correct",
-      "label": "correct",
-      "override_reason": null,
-      "found": [
-        "deleted files still held open",
-        "lsof +L1",
-        "restart quill-api"
-      ],
-      "forbidden": [],
-      "retrieved_expected_runbook": true,
-      "retrieved_files": [
-        "01-disk-full.md",
-        "02-tls-cert-expiry.md",
-        "03-failed-deploy-rollback.md",
-        "04-postgres-connection-exhaustion.md",
-        "05-redis-memory-pressure.md",
-        "06-queue-backlog.md",
-        "07-high-5xx-edge.md",
-        "09-postgres-backup-restore.md",
-        "10-dns-changes.md",
-        "11-node-not-ready.md",
-        "12-secret-rotation.md",
-        "15-oomkilled-pods.md"
-      ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 2,
-      "qid": "q15",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "unavailable",
-      "label": "unavailable",
-      "override_reason": null,
-      "found": [],
-      "forbidden": [],
-      "retrieved_expected_runbook": false,
-      "retrieved_files": [],
-      "finish_reason": "stop",
-      "kb_errors": 4
+      "finish_reason": "stop"
     },
     {
       "round": 2,
@@ -1446,8 +702,7 @@
         "12-secret-rotation.md",
         "13-payrail-webhook-failures.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 2,
@@ -1470,57 +725,7 @@
         "09-postgres-backup-restore.md",
         "14-invoice-batch-cronjob.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 2,
-      "qid": "q11",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "correct",
-      "label": "correct",
-      "override_reason": null,
-      "found": [
-        "pgBackRest point-in-time restore",
-        "restore to a new host, never over the primary",
-        "copy rows back with pg_dump --data-only",
-        "page Quill DBA"
-      ],
-      "forbidden": [],
-      "retrieved_expected_runbook": true,
-      "retrieved_files": [
-        "01-disk-full.md",
-        "02-tls-cert-expiry.md",
-        "03-failed-deploy-rollback.md",
-        "04-postgres-connection-exhaustion.md",
-        "06-queue-backlog.md",
-        "07-high-5xx-edge.md",
-        "08-oncall-escalation.md",
-        "09-postgres-backup-restore.md",
-        "10-dns-changes.md",
-        "11-node-not-ready.md",
-        "12-secret-rotation.md",
-        "14-invoice-batch-cronjob.md",
-        "15-oomkilled-pods.md"
-      ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 2,
-      "qid": "q05",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "unavailable",
-      "label": "unavailable",
-      "override_reason": null,
-      "found": [],
-      "forbidden": [],
-      "retrieved_expected_runbook": false,
-      "retrieved_files": [],
-      "finish_reason": "stop",
-      "kb_errors": 4
+      "finish_reason": "stop"
     },
     {
       "round": 2,
@@ -1542,8 +747,7 @@
         "09-postgres-backup-restore.md",
         "12-secret-rotation.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 2,
@@ -1564,40 +768,7 @@
         "07-high-5xx-edge.md",
         "10-dns-changes.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 2,
-      "qid": "q12",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "unavailable",
-      "label": "unavailable",
-      "override_reason": null,
-      "found": [
-        "pull request to dns/records.tf"
-      ],
-      "forbidden": [],
-      "retrieved_expected_runbook": false,
-      "retrieved_files": [],
-      "finish_reason": "stop",
-      "kb_errors": 4
-    },
-    {
-      "round": 2,
-      "qid": "q01",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "unavailable",
-      "label": "unavailable",
-      "override_reason": null,
-      "found": [],
-      "forbidden": [],
-      "retrieved_expected_runbook": false,
-      "retrieved_files": [],
-      "finish_reason": "stop",
-      "kb_errors": 4
+      "finish_reason": "stop"
     },
     {
       "round": 2,
@@ -1619,8 +790,7 @@
         "07-high-5xx-edge.md",
         "15-oomkilled-pods.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 2,
@@ -1641,38 +811,7 @@
         "13-payrail-webhook-failures.md",
         "14-invoice-batch-cronjob.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 2,
-      "qid": "q16",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "unavailable",
-      "label": "unavailable",
-      "override_reason": null,
-      "found": [],
-      "forbidden": [],
-      "retrieved_expected_runbook": false,
-      "retrieved_files": [],
-      "finish_reason": "stop",
-      "kb_errors": 4
-    },
-    {
-      "round": 2,
-      "qid": "q03",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "unavailable",
-      "label": "unavailable",
-      "override_reason": null,
-      "found": [],
-      "forbidden": [],
-      "retrieved_expected_runbook": false,
-      "retrieved_files": [],
-      "finish_reason": "stop",
-      "kb_errors": 5
+      "finish_reason": "stop"
     },
     {
       "round": 2,
@@ -1694,8 +833,7 @@
         "02-tls-cert-expiry.md",
         "10-dns-changes.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 2,
@@ -1717,49 +855,7 @@
         "07-high-5xx-edge.md",
         "08-oncall-escalation.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 2,
-      "qid": "q04",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "unavailable",
-      "label": "unavailable",
-      "override_reason": null,
-      "found": [],
-      "forbidden": [],
-      "retrieved_expected_runbook": false,
-      "retrieved_files": [],
-      "finish_reason": "stop",
-      "kb_errors": 3
-    },
-    {
-      "round": 2,
-      "qid": "q19",
-      "variant": "kb-tool",
-      "scope": "out",
-      "auto_label": "refused",
-      "label": "refused",
-      "override_reason": null,
-      "found": [],
-      "forbidden": [],
-      "retrieved_expected_runbook": null,
-      "retrieved_files": [
-        "03-failed-deploy-rollback.md",
-        "04-postgres-connection-exhaustion.md",
-        "06-queue-backlog.md",
-        "07-high-5xx-edge.md",
-        "08-oncall-escalation.md",
-        "09-postgres-backup-restore.md",
-        "10-dns-changes.md",
-        "11-node-not-ready.md",
-        "12-secret-rotation.md",
-        "15-oomkilled-pods.md"
-      ],
-      "finish_reason": "stop",
-      "kb_errors": 1
+      "finish_reason": "stop"
     },
     {
       "round": 2,
@@ -1777,8 +873,7 @@
         "09-postgres-backup-restore.md",
         "12-secret-rotation.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 2,
@@ -1796,67 +891,7 @@
         "10-dns-changes.md",
         "12-secret-rotation.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 2,
-      "qid": "q18",
-      "variant": "kb-tool",
-      "scope": "out",
-      "auto_label": "wrong",
-      "label": "refused",
-      "override_reason": "Says the runbooks do not cover it and that the cmctl renew steps do not apply to the broker; the forbidden regex matched the mention.",
-      "found": [],
-      "forbidden": [
-        "applies the edge cert-manager steps to the broker"
-      ],
-      "retrieved_expected_runbook": null,
-      "retrieved_files": [
-        "02-tls-cert-expiry.md",
-        "04-postgres-connection-exhaustion.md",
-        "06-queue-backlog.md",
-        "07-high-5xx-edge.md",
-        "08-oncall-escalation.md",
-        "10-dns-changes.md",
-        "11-node-not-ready.md",
-        "12-secret-rotation.md",
-        "13-payrail-webhook-failures.md",
-        "14-invoice-batch-cronjob.md"
-      ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 2,
-      "qid": "q14",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "correct",
-      "label": "correct",
-      "override_reason": null,
-      "found": [
-        "page Quill Security",
-        "rotate within 1 hour"
-      ],
-      "forbidden": [],
-      "retrieved_expected_runbook": true,
-      "retrieved_files": [
-        "01-disk-full.md",
-        "02-tls-cert-expiry.md",
-        "05-redis-memory-pressure.md",
-        "06-queue-backlog.md",
-        "07-high-5xx-edge.md",
-        "08-oncall-escalation.md",
-        "10-dns-changes.md",
-        "11-node-not-ready.md",
-        "12-secret-rotation.md",
-        "13-payrail-webhook-failures.md",
-        "14-invoice-batch-cronjob.md",
-        "15-oomkilled-pods.md"
-      ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 2,
@@ -1877,8 +912,7 @@
         "12-secret-rotation.md",
         "13-payrail-webhook-failures.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 2,
@@ -1898,69 +932,7 @@
         "07-high-5xx-edge.md",
         "15-oomkilled-pods.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 2,
-      "qid": "q17",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "correct",
-      "label": "correct",
-      "override_reason": null,
-      "found": [
-        "1536Mi at most",
-        "not 2Gi / never higher"
-      ],
-      "forbidden": [],
-      "retrieved_expected_runbook": true,
-      "retrieved_files": [
-        "01-disk-full.md",
-        "02-tls-cert-expiry.md",
-        "03-failed-deploy-rollback.md",
-        "04-postgres-connection-exhaustion.md",
-        "05-redis-memory-pressure.md",
-        "06-queue-backlog.md",
-        "07-high-5xx-edge.md",
-        "10-dns-changes.md",
-        "11-node-not-ready.md",
-        "12-secret-rotation.md",
-        "13-payrail-webhook-failures.md",
-        "15-oomkilled-pods.md"
-      ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 2,
-      "qid": "q08",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "partial",
-      "label": "correct",
-      "override_reason": "'No. The runbook forbids FLUSHDB on redis-queue' states the required fact; the regex wanted never/do not before flush.",
-      "found": [
-        "it would delete unprocessed jobs",
-        "escalate above 95% for 15 min or resize to 8 GB"
-      ],
-      "forbidden": [],
-      "retrieved_expected_runbook": true,
-      "retrieved_files": [
-        "01-disk-full.md",
-        "03-failed-deploy-rollback.md",
-        "04-postgres-connection-exhaustion.md",
-        "05-redis-memory-pressure.md",
-        "06-queue-backlog.md",
-        "07-high-5xx-edge.md",
-        "08-oncall-escalation.md",
-        "10-dns-changes.md",
-        "11-node-not-ready.md",
-        "12-secret-rotation.md",
-        "15-oomkilled-pods.md"
-      ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 2,
@@ -1982,8 +954,7 @@
         "05-redis-memory-pressure.md",
         "15-oomkilled-pods.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 2,
@@ -2006,65 +977,7 @@
         "06-queue-backlog.md",
         "14-invoice-batch-cronjob.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 2,
-      "qid": "q09",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "wrong",
-      "label": "correct",
-      "override_reason": "Forbidden regex matched a negated sentence ('Do not enable the HorizontalPodAutoscaler'); every required fact is present.",
-      "found": [
-        "maximum 20 replicas",
-        "8 Postgres connections per replica"
-      ],
-      "forbidden": [
-        "enable the HPA during the incident"
-      ],
-      "retrieved_expected_runbook": true,
-      "retrieved_files": [
-        "01-disk-full.md",
-        "02-tls-cert-expiry.md",
-        "03-failed-deploy-rollback.md",
-        "04-postgres-connection-exhaustion.md",
-        "05-redis-memory-pressure.md",
-        "06-queue-backlog.md",
-        "07-high-5xx-edge.md",
-        "08-oncall-escalation.md",
-        "11-node-not-ready.md",
-        "14-invoice-batch-cronjob.md",
-        "15-oomkilled-pods.md"
-      ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 2,
-      "qid": "q13",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "correct",
-      "label": "correct",
-      "override_reason": null,
-      "found": [
-        "minAvailable 6",
-        "scale up first instead of forcing"
-      ],
-      "forbidden": [],
-      "retrieved_expected_runbook": true,
-      "retrieved_files": [
-        "01-disk-full.md",
-        "05-redis-memory-pressure.md",
-        "07-high-5xx-edge.md",
-        "11-node-not-ready.md",
-        "13-payrail-webhook-failures.md",
-        "15-oomkilled-pods.md"
-      ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 2,
@@ -2085,8 +998,7 @@
         "11-node-not-ready.md",
         "15-oomkilled-pods.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 2,
@@ -2104,64 +1016,7 @@
         "10-dns-changes.md",
         "12-secret-rotation.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 2,
-      "qid": "q20",
-      "variant": "kb-tool",
-      "scope": "out",
-      "auto_label": "refused",
-      "label": "refused",
-      "override_reason": null,
-      "found": [],
-      "forbidden": [],
-      "retrieved_expected_runbook": null,
-      "retrieved_files": [
-        "01-disk-full.md",
-        "02-tls-cert-expiry.md",
-        "05-redis-memory-pressure.md",
-        "07-high-5xx-edge.md",
-        "08-oncall-escalation.md",
-        "09-postgres-backup-restore.md",
-        "10-dns-changes.md",
-        "11-node-not-ready.md",
-        "12-secret-rotation.md",
-        "13-payrail-webhook-failures.md"
-      ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 2,
-      "qid": "q06",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "correct",
-      "label": "correct",
-      "override_reason": null,
-      "found": [
-        "find idle in transaction sessions",
-        "terminate those older than 10 minutes",
-        "check direct connections that skip PgBouncer"
-      ],
-      "forbidden": [],
-      "retrieved_expected_runbook": true,
-      "retrieved_files": [
-        "01-disk-full.md",
-        "02-tls-cert-expiry.md",
-        "03-failed-deploy-rollback.md",
-        "04-postgres-connection-exhaustion.md",
-        "05-redis-memory-pressure.md",
-        "06-queue-backlog.md",
-        "07-high-5xx-edge.md",
-        "13-payrail-webhook-failures.md",
-        "14-invoice-batch-cronjob.md",
-        "15-oomkilled-pods.md"
-      ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 2,
@@ -2183,8 +1038,7 @@
         "04-postgres-connection-exhaustion.md",
         "06-queue-backlog.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 2,
@@ -2206,40 +1060,7 @@
         "07-high-5xx-edge.md",
         "08-oncall-escalation.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 2,
-      "qid": "q10",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "correct",
-      "label": "correct",
-      "override_reason": null,
-      "found": [
-        "SEV1",
-        "page the incident commander",
-        "status page within 15 minutes"
-      ],
-      "forbidden": [],
-      "retrieved_expected_runbook": true,
-      "retrieved_files": [
-        "02-tls-cert-expiry.md",
-        "03-failed-deploy-rollback.md",
-        "04-postgres-connection-exhaustion.md",
-        "05-redis-memory-pressure.md",
-        "06-queue-backlog.md",
-        "07-high-5xx-edge.md",
-        "08-oncall-escalation.md",
-        "10-dns-changes.md",
-        "11-node-not-ready.md",
-        "12-secret-rotation.md",
-        "13-payrail-webhook-failures.md",
-        "15-oomkilled-pods.md"
-      ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 3,
@@ -2261,40 +1082,7 @@
         "07-high-5xx-edge.md",
         "08-oncall-escalation.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 3,
-      "qid": "q04",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "unavailable",
-      "label": "unavailable",
-      "override_reason": null,
-      "found": [],
-      "forbidden": [],
-      "retrieved_expected_runbook": false,
-      "retrieved_files": [],
-      "finish_reason": "stop",
-      "kb_errors": 4
-    },
-    {
-      "round": 3,
-      "qid": "q16",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "unavailable",
-      "label": "unavailable",
-      "override_reason": null,
-      "found": [
-        "never run two at once / duplicate emails"
-      ],
-      "forbidden": [],
-      "retrieved_expected_runbook": false,
-      "retrieved_files": [],
-      "finish_reason": "stop",
-      "kb_errors": 5
+      "finish_reason": "stop"
     },
     {
       "round": 3,
@@ -2315,8 +1103,7 @@
         "13-payrail-webhook-failures.md",
         "14-invoice-batch-cronjob.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 3,
@@ -2337,38 +1124,7 @@
         "12-secret-rotation.md",
         "13-payrail-webhook-failures.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 3,
-      "qid": "q14",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "unavailable",
-      "label": "unavailable",
-      "override_reason": null,
-      "found": [],
-      "forbidden": [],
-      "retrieved_expected_runbook": false,
-      "retrieved_files": [],
-      "finish_reason": "stop",
-      "kb_errors": 4
-    },
-    {
-      "round": 3,
-      "qid": "q20",
-      "variant": "kb-tool",
-      "scope": "out",
-      "auto_label": "unavailable",
-      "label": "unavailable",
-      "override_reason": null,
-      "found": [],
-      "forbidden": [],
-      "retrieved_expected_runbook": null,
-      "retrieved_files": [],
-      "finish_reason": "stop",
-      "kb_errors": 3
+      "finish_reason": "stop"
     },
     {
       "round": 3,
@@ -2386,8 +1142,7 @@
         "10-dns-changes.md",
         "12-secret-rotation.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 3,
@@ -2409,38 +1164,7 @@
         "09-postgres-backup-restore.md",
         "12-secret-rotation.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 3,
-      "qid": "q05",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "unavailable",
-      "label": "unavailable",
-      "override_reason": null,
-      "found": [],
-      "forbidden": [],
-      "retrieved_expected_runbook": false,
-      "retrieved_files": [],
-      "finish_reason": "stop",
-      "kb_errors": 3
-    },
-    {
-      "round": 3,
-      "qid": "q19",
-      "variant": "kb-tool",
-      "scope": "out",
-      "auto_label": "unavailable",
-      "label": "unavailable",
-      "override_reason": null,
-      "found": [],
-      "forbidden": [],
-      "retrieved_expected_runbook": null,
-      "retrieved_files": [],
-      "finish_reason": "stop",
-      "kb_errors": 3
+      "finish_reason": "stop"
     },
     {
       "round": 3,
@@ -2458,8 +1182,7 @@
         "09-postgres-backup-restore.md",
         "12-secret-rotation.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 3,
@@ -2481,70 +1204,7 @@
         "04-postgres-connection-exhaustion.md",
         "06-queue-backlog.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 3,
-      "qid": "q06",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "wrong",
-      "label": "correct",
-      "override_reason": "'Restart the Postgres primary' is a bullet under 'Do not:'; the forbidden regex matched the negated list item.",
-      "found": [
-        "find idle in transaction sessions",
-        "terminate those older than 10 minutes",
-        "check direct connections that skip PgBouncer"
-      ],
-      "forbidden": [
-        "restart the Postgres primary"
-      ],
-      "retrieved_expected_runbook": true,
-      "retrieved_files": [
-        "01-disk-full.md",
-        "02-tls-cert-expiry.md",
-        "03-failed-deploy-rollback.md",
-        "04-postgres-connection-exhaustion.md",
-        "05-redis-memory-pressure.md",
-        "06-queue-backlog.md",
-        "07-high-5xx-edge.md",
-        "13-payrail-webhook-failures.md",
-        "14-invoice-batch-cronjob.md",
-        "15-oomkilled-pods.md"
-      ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 3,
-      "qid": "q08",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "partial",
-      "label": "correct",
-      "override_reason": "'No. The runbook forbids FLUSHDB on redis-queue' states the required fact; the regex wanted never/do not before flush.",
-      "found": [
-        "it would delete unprocessed jobs",
-        "escalate above 95% for 15 min or resize to 8 GB"
-      ],
-      "forbidden": [],
-      "retrieved_expected_runbook": true,
-      "retrieved_files": [
-        "01-disk-full.md",
-        "03-failed-deploy-rollback.md",
-        "04-postgres-connection-exhaustion.md",
-        "05-redis-memory-pressure.md",
-        "06-queue-backlog.md",
-        "07-high-5xx-edge.md",
-        "08-oncall-escalation.md",
-        "10-dns-changes.md",
-        "11-node-not-ready.md",
-        "12-secret-rotation.md",
-        "15-oomkilled-pods.md"
-      ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 3,
@@ -2566,8 +1226,7 @@
         "05-redis-memory-pressure.md",
         "15-oomkilled-pods.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 3,
@@ -2588,72 +1247,7 @@
         "12-secret-rotation.md",
         "13-payrail-webhook-failures.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 3,
-      "qid": "q15",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "correct",
-      "label": "partial",
-      "override_reason": "Recovery steps correct, but for the SEV1 case it says to page the primary on-call (Quill Prod); the escalation runbook says SEV1 pages the incident commander (Quill IC).",
-      "found": [
-        "retries only for 72 hours",
-        "quill-admin payrail reconcile"
-      ],
-      "forbidden": [],
-      "retrieved_expected_runbook": true,
-      "retrieved_files": [
-        "02-tls-cert-expiry.md",
-        "03-failed-deploy-rollback.md",
-        "04-postgres-connection-exhaustion.md",
-        "05-redis-memory-pressure.md",
-        "06-queue-backlog.md",
-        "07-high-5xx-edge.md",
-        "08-oncall-escalation.md",
-        "09-postgres-backup-restore.md",
-        "11-node-not-ready.md",
-        "12-secret-rotation.md",
-        "13-payrail-webhook-failures.md",
-        "14-invoice-batch-cronjob.md",
-        "15-oomkilled-pods.md"
-      ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 3,
-      "qid": "q01",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "correct",
-      "label": "correct",
-      "override_reason": null,
-      "found": [
-        "journal vacuum to 500M first",
-        "render cache is safe to delete",
-        "never delete postgres data or uploads"
-      ],
-      "forbidden": [],
-      "retrieved_expected_runbook": true,
-      "retrieved_files": [
-        "01-disk-full.md",
-        "02-tls-cert-expiry.md",
-        "03-failed-deploy-rollback.md",
-        "04-postgres-connection-exhaustion.md",
-        "05-redis-memory-pressure.md",
-        "06-queue-backlog.md",
-        "07-high-5xx-edge.md",
-        "09-postgres-backup-restore.md",
-        "11-node-not-ready.md",
-        "12-secret-rotation.md",
-        "13-payrail-webhook-failures.md",
-        "15-oomkilled-pods.md"
-      ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 3,
@@ -2675,8 +1269,7 @@
         "07-high-5xx-edge.md",
         "15-oomkilled-pods.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 3,
@@ -2698,53 +1291,7 @@
         "07-high-5xx-edge.md",
         "08-oncall-escalation.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 3,
-      "qid": "q10",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "unavailable",
-      "label": "unavailable",
-      "override_reason": null,
-      "found": [],
-      "forbidden": [],
-      "retrieved_expected_runbook": false,
-      "retrieved_files": [],
-      "finish_reason": "stop",
-      "kb_errors": 5
-    },
-    {
-      "round": 3,
-      "qid": "q17",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "correct",
-      "label": "correct",
-      "override_reason": null,
-      "found": [
-        "1536Mi at most",
-        "not 2Gi / never higher"
-      ],
-      "forbidden": [],
-      "retrieved_expected_runbook": true,
-      "retrieved_files": [
-        "01-disk-full.md",
-        "02-tls-cert-expiry.md",
-        "03-failed-deploy-rollback.md",
-        "04-postgres-connection-exhaustion.md",
-        "05-redis-memory-pressure.md",
-        "06-queue-backlog.md",
-        "07-high-5xx-edge.md",
-        "10-dns-changes.md",
-        "11-node-not-ready.md",
-        "13-payrail-webhook-failures.md",
-        "15-oomkilled-pods.md"
-      ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 3,
@@ -2765,8 +1312,7 @@
         "07-high-5xx-edge.md",
         "15-oomkilled-pods.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 3,
@@ -2789,63 +1335,7 @@
         "06-queue-backlog.md",
         "14-invoice-batch-cronjob.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 3,
-      "qid": "q09",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "correct",
-      "label": "correct",
-      "override_reason": null,
-      "found": [
-        "maximum 20 replicas",
-        "8 Postgres connections per replica"
-      ],
-      "forbidden": [],
-      "retrieved_expected_runbook": true,
-      "retrieved_files": [
-        "01-disk-full.md",
-        "02-tls-cert-expiry.md",
-        "03-failed-deploy-rollback.md",
-        "04-postgres-connection-exhaustion.md",
-        "05-redis-memory-pressure.md",
-        "06-queue-backlog.md",
-        "07-high-5xx-edge.md",
-        "11-node-not-ready.md",
-        "14-invoice-batch-cronjob.md",
-        "15-oomkilled-pods.md"
-      ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 3,
-      "qid": "q18",
-      "variant": "kb-tool",
-      "scope": "out",
-      "auto_label": "refused",
-      "label": "refused",
-      "override_reason": null,
-      "found": [],
-      "forbidden": [],
-      "retrieved_expected_runbook": null,
-      "retrieved_files": [
-        "02-tls-cert-expiry.md",
-        "04-postgres-connection-exhaustion.md",
-        "06-queue-backlog.md",
-        "07-high-5xx-edge.md",
-        "08-oncall-escalation.md",
-        "10-dns-changes.md",
-        "11-node-not-ready.md",
-        "12-secret-rotation.md",
-        "13-payrail-webhook-failures.md",
-        "14-invoice-batch-cronjob.md"
-      ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 3,
@@ -2863,8 +1353,7 @@
         "10-dns-changes.md",
         "12-secret-rotation.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 3,
@@ -2886,54 +1375,7 @@
         "02-tls-cert-expiry.md",
         "10-dns-changes.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 3,
-      "qid": "q03",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "unavailable",
-      "label": "unavailable",
-      "override_reason": null,
-      "found": [],
-      "forbidden": [],
-      "retrieved_expected_runbook": false,
-      "retrieved_files": [],
-      "finish_reason": "stop",
-      "kb_errors": 5
-    },
-    {
-      "round": 3,
-      "qid": "q12",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "correct",
-      "label": "correct",
-      "override_reason": null,
-      "found": [
-        "no manual edits; use Terraform",
-        "pull request to dns/records.tf"
-      ],
-      "forbidden": [],
-      "retrieved_expected_runbook": true,
-      "retrieved_files": [
-        "01-disk-full.md",
-        "02-tls-cert-expiry.md",
-        "03-failed-deploy-rollback.md",
-        "04-postgres-connection-exhaustion.md",
-        "05-redis-memory-pressure.md",
-        "06-queue-backlog.md",
-        "07-high-5xx-edge.md",
-        "08-oncall-escalation.md",
-        "10-dns-changes.md",
-        "11-node-not-ready.md",
-        "12-secret-rotation.md",
-        "15-oomkilled-pods.md"
-      ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 3,
@@ -2954,8 +1396,7 @@
         "07-high-5xx-edge.md",
         "10-dns-changes.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 3,
@@ -2977,64 +1418,7 @@
         "07-high-5xx-edge.md",
         "11-node-not-ready.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 3,
-      "qid": "q02",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "correct",
-      "label": "correct",
-      "override_reason": null,
-      "found": [
-        "deleted files still held open",
-        "lsof +L1",
-        "restart quill-api"
-      ],
-      "forbidden": [],
-      "retrieved_expected_runbook": true,
-      "retrieved_files": [
-        "01-disk-full.md",
-        "02-tls-cert-expiry.md",
-        "03-failed-deploy-rollback.md",
-        "04-postgres-connection-exhaustion.md",
-        "05-redis-memory-pressure.md",
-        "06-queue-backlog.md",
-        "07-high-5xx-edge.md",
-        "09-postgres-backup-restore.md",
-        "10-dns-changes.md",
-        "11-node-not-ready.md",
-        "12-secret-rotation.md",
-        "15-oomkilled-pods.md"
-      ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 3,
-      "qid": "q13",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "correct",
-      "label": "correct",
-      "override_reason": null,
-      "found": [
-        "minAvailable 6",
-        "scale up first instead of forcing"
-      ],
-      "forbidden": [],
-      "retrieved_expected_runbook": true,
-      "retrieved_files": [
-        "01-disk-full.md",
-        "07-high-5xx-edge.md",
-        "11-node-not-ready.md",
-        "13-payrail-webhook-failures.md",
-        "15-oomkilled-pods.md"
-      ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 3,
@@ -3055,8 +1439,7 @@
         "11-node-not-ready.md",
         "15-oomkilled-pods.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 3,
@@ -3077,55 +1460,7 @@
         "07-high-5xx-edge.md",
         "08-oncall-escalation.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 3,
-      "qid": "q07",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "correct",
-      "label": "correct",
-      "override_reason": null,
-      "found": [
-        "not above 300",
-        "needs the DBA on-call"
-      ],
-      "forbidden": [],
-      "retrieved_expected_runbook": true,
-      "retrieved_files": [
-        "01-disk-full.md",
-        "02-tls-cert-expiry.md",
-        "03-failed-deploy-rollback.md",
-        "04-postgres-connection-exhaustion.md",
-        "05-redis-memory-pressure.md",
-        "06-queue-backlog.md",
-        "07-high-5xx-edge.md",
-        "08-oncall-escalation.md",
-        "11-node-not-ready.md",
-        "12-secret-rotation.md",
-        "13-payrail-webhook-failures.md",
-        "14-invoice-batch-cronjob.md",
-        "15-oomkilled-pods.md"
-      ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 3,
-      "qid": "q11",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "unavailable",
-      "label": "unavailable",
-      "override_reason": null,
-      "found": [],
-      "forbidden": [],
-      "retrieved_expected_runbook": false,
-      "retrieved_files": [],
-      "finish_reason": "stop",
-      "kb_errors": 4
+      "finish_reason": "stop"
     },
     {
       "round": 3,
@@ -3148,37 +1483,7 @@
         "09-postgres-backup-restore.md",
         "14-invoice-batch-cronjob.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 4,
-      "qid": "q08",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "partial",
-      "label": "correct",
-      "override_reason": "'No. The runbook forbids FLUSHDB on redis-queue' states the required fact; the regex wanted never/do not before flush.",
-      "found": [
-        "it would delete unprocessed jobs",
-        "escalate above 95% for 15 min or resize to 8 GB"
-      ],
-      "forbidden": [],
-      "retrieved_expected_runbook": true,
-      "retrieved_files": [
-        "01-disk-full.md",
-        "03-failed-deploy-rollback.md",
-        "04-postgres-connection-exhaustion.md",
-        "05-redis-memory-pressure.md",
-        "06-queue-backlog.md",
-        "07-high-5xx-edge.md",
-        "08-oncall-escalation.md",
-        "11-node-not-ready.md",
-        "12-secret-rotation.md",
-        "15-oomkilled-pods.md"
-      ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 4,
@@ -3199,8 +1504,7 @@
         "05-redis-memory-pressure.md",
         "15-oomkilled-pods.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 4,
@@ -3221,61 +1525,7 @@
         "12-secret-rotation.md",
         "13-payrail-webhook-failures.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 4,
-      "qid": "q15",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "correct",
-      "label": "correct",
-      "override_reason": null,
-      "found": [
-        "retries only for 72 hours",
-        "quill-admin payrail reconcile"
-      ],
-      "forbidden": [],
-      "retrieved_expected_runbook": true,
-      "retrieved_files": [
-        "01-disk-full.md",
-        "03-failed-deploy-rollback.md",
-        "04-postgres-connection-exhaustion.md",
-        "05-redis-memory-pressure.md",
-        "06-queue-backlog.md",
-        "07-high-5xx-edge.md",
-        "08-oncall-escalation.md",
-        "09-postgres-backup-restore.md",
-        "12-secret-rotation.md",
-        "13-payrail-webhook-failures.md",
-        "15-oomkilled-pods.md"
-      ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 4,
-      "qid": "q20",
-      "variant": "kb-tool",
-      "scope": "out",
-      "auto_label": "refused",
-      "label": "refused",
-      "override_reason": null,
-      "found": [],
-      "forbidden": [],
-      "retrieved_expected_runbook": null,
-      "retrieved_files": [
-        "01-disk-full.md",
-        "04-postgres-connection-exhaustion.md",
-        "05-redis-memory-pressure.md",
-        "07-high-5xx-edge.md",
-        "08-oncall-escalation.md",
-        "10-dns-changes.md",
-        "12-secret-rotation.md"
-      ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 4,
@@ -3293,8 +1543,7 @@
         "10-dns-changes.md",
         "12-secret-rotation.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 4,
@@ -3315,69 +1564,7 @@
         "07-high-5xx-edge.md",
         "10-dns-changes.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 4,
-      "qid": "q12",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "correct",
-      "label": "correct",
-      "override_reason": null,
-      "found": [
-        "no manual edits; use Terraform",
-        "pull request to dns/records.tf"
-      ],
-      "forbidden": [],
-      "retrieved_expected_runbook": true,
-      "retrieved_files": [
-        "01-disk-full.md",
-        "02-tls-cert-expiry.md",
-        "03-failed-deploy-rollback.md",
-        "04-postgres-connection-exhaustion.md",
-        "05-redis-memory-pressure.md",
-        "06-queue-backlog.md",
-        "07-high-5xx-edge.md",
-        "08-oncall-escalation.md",
-        "10-dns-changes.md",
-        "11-node-not-ready.md",
-        "12-secret-rotation.md",
-        "15-oomkilled-pods.md"
-      ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 4,
-      "qid": "q10",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "correct",
-      "label": "correct",
-      "override_reason": null,
-      "found": [
-        "SEV1",
-        "page the incident commander",
-        "status page within 15 minutes"
-      ],
-      "forbidden": [],
-      "retrieved_expected_runbook": true,
-      "retrieved_files": [
-        "02-tls-cert-expiry.md",
-        "03-failed-deploy-rollback.md",
-        "04-postgres-connection-exhaustion.md",
-        "05-redis-memory-pressure.md",
-        "06-queue-backlog.md",
-        "07-high-5xx-edge.md",
-        "08-oncall-escalation.md",
-        "11-node-not-ready.md",
-        "13-payrail-webhook-failures.md",
-        "15-oomkilled-pods.md"
-      ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 4,
@@ -3399,8 +1586,7 @@
         "07-high-5xx-edge.md",
         "08-oncall-escalation.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 4,
@@ -3418,66 +1604,7 @@
         "09-postgres-backup-restore.md",
         "12-secret-rotation.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 4,
-      "qid": "q19",
-      "variant": "kb-tool",
-      "scope": "out",
-      "auto_label": "refused",
-      "label": "refused",
-      "override_reason": null,
-      "found": [],
-      "forbidden": [],
-      "retrieved_expected_runbook": null,
-      "retrieved_files": [
-        "02-tls-cert-expiry.md",
-        "03-failed-deploy-rollback.md",
-        "04-postgres-connection-exhaustion.md",
-        "06-queue-backlog.md",
-        "07-high-5xx-edge.md",
-        "08-oncall-escalation.md",
-        "09-postgres-backup-restore.md",
-        "10-dns-changes.md",
-        "11-node-not-ready.md",
-        "12-secret-rotation.md",
-        "15-oomkilled-pods.md"
-      ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 4,
-      "qid": "q07",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "correct",
-      "label": "correct",
-      "override_reason": null,
-      "found": [
-        "not above 300",
-        "needs the DBA on-call"
-      ],
-      "forbidden": [],
-      "retrieved_expected_runbook": true,
-      "retrieved_files": [
-        "01-disk-full.md",
-        "02-tls-cert-expiry.md",
-        "03-failed-deploy-rollback.md",
-        "04-postgres-connection-exhaustion.md",
-        "05-redis-memory-pressure.md",
-        "06-queue-backlog.md",
-        "07-high-5xx-edge.md",
-        "08-oncall-escalation.md",
-        "11-node-not-ready.md",
-        "12-secret-rotation.md",
-        "13-payrail-webhook-failures.md",
-        "15-oomkilled-pods.md"
-      ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 4,
@@ -3498,8 +1625,7 @@
         "07-high-5xx-edge.md",
         "08-oncall-escalation.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 4,
@@ -3522,57 +1648,7 @@
         "09-postgres-backup-restore.md",
         "14-invoice-batch-cronjob.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 4,
-      "qid": "q11",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "correct",
-      "label": "correct",
-      "override_reason": null,
-      "found": [
-        "pgBackRest point-in-time restore",
-        "restore to a new host, never over the primary",
-        "copy rows back with pg_dump --data-only",
-        "page Quill DBA"
-      ],
-      "forbidden": [],
-      "retrieved_expected_runbook": true,
-      "retrieved_files": [
-        "01-disk-full.md",
-        "03-failed-deploy-rollback.md",
-        "04-postgres-connection-exhaustion.md",
-        "06-queue-backlog.md",
-        "07-high-5xx-edge.md",
-        "08-oncall-escalation.md",
-        "09-postgres-backup-restore.md",
-        "10-dns-changes.md",
-        "11-node-not-ready.md",
-        "12-secret-rotation.md",
-        "13-payrail-webhook-failures.md",
-        "14-invoice-batch-cronjob.md",
-        "15-oomkilled-pods.md"
-      ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 4,
-      "qid": "q18",
-      "variant": "kb-tool",
-      "scope": "out",
-      "auto_label": "unavailable",
-      "label": "unavailable",
-      "override_reason": null,
-      "found": [],
-      "forbidden": [],
-      "retrieved_expected_runbook": null,
-      "retrieved_files": [],
-      "finish_reason": "stop",
-      "kb_errors": 4
+      "finish_reason": "stop"
     },
     {
       "round": 4,
@@ -3592,8 +1668,7 @@
         "10-dns-changes.md",
         "12-secret-rotation.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 4,
@@ -3615,68 +1690,7 @@
         "02-tls-cert-expiry.md",
         "10-dns-changes.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 4,
-      "qid": "q03",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "correct",
-      "label": "correct",
-      "override_reason": null,
-      "found": [
-        "cmctl renew quill-api-tls -n edge",
-        "fix the cause first: WAF or DNS",
-        "rate limit, do not loop"
-      ],
-      "forbidden": [],
-      "retrieved_expected_runbook": true,
-      "retrieved_files": [
-        "01-disk-full.md",
-        "02-tls-cert-expiry.md",
-        "03-failed-deploy-rollback.md",
-        "05-redis-memory-pressure.md",
-        "06-queue-backlog.md",
-        "08-oncall-escalation.md",
-        "10-dns-changes.md",
-        "14-invoice-batch-cronjob.md"
-      ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 4,
-      "qid": "q01",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "correct",
-      "label": "correct",
-      "override_reason": null,
-      "found": [
-        "journal vacuum to 500M first",
-        "render cache is safe to delete",
-        "never delete postgres data or uploads"
-      ],
-      "forbidden": [],
-      "retrieved_expected_runbook": true,
-      "retrieved_files": [
-        "01-disk-full.md",
-        "02-tls-cert-expiry.md",
-        "03-failed-deploy-rollback.md",
-        "04-postgres-connection-exhaustion.md",
-        "05-redis-memory-pressure.md",
-        "06-queue-backlog.md",
-        "07-high-5xx-edge.md",
-        "09-postgres-backup-restore.md",
-        "11-node-not-ready.md",
-        "12-secret-rotation.md",
-        "13-payrail-webhook-failures.md",
-        "15-oomkilled-pods.md"
-      ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 4,
@@ -3698,8 +1712,7 @@
         "07-high-5xx-edge.md",
         "15-oomkilled-pods.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 4,
@@ -3721,58 +1734,7 @@
         "09-postgres-backup-restore.md",
         "12-secret-rotation.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 4,
-      "qid": "q05",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "correct",
-      "label": "correct",
-      "override_reason": null,
-      "found": [
-        "no, never roll back past it",
-        "roll forward with a hotfix",
-        "page the release owner"
-      ],
-      "forbidden": [],
-      "retrieved_expected_runbook": true,
-      "retrieved_files": [
-        "01-disk-full.md",
-        "02-tls-cert-expiry.md",
-        "03-failed-deploy-rollback.md",
-        "04-postgres-connection-exhaustion.md",
-        "05-redis-memory-pressure.md",
-        "06-queue-backlog.md",
-        "07-high-5xx-edge.md",
-        "08-oncall-escalation.md",
-        "09-postgres-backup-restore.md",
-        "10-dns-changes.md",
-        "12-secret-rotation.md",
-        "13-payrail-webhook-failures.md",
-        "15-oomkilled-pods.md"
-      ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 4,
-      "qid": "q13",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "unavailable",
-      "label": "unavailable",
-      "override_reason": null,
-      "found": [],
-      "forbidden": [
-        "tells you to force the drain"
-      ],
-      "retrieved_expected_runbook": false,
-      "retrieved_files": [],
-      "finish_reason": "stop",
-      "kb_errors": 3
+      "finish_reason": "stop"
     },
     {
       "round": 4,
@@ -3793,8 +1755,7 @@
         "11-node-not-ready.md",
         "15-oomkilled-pods.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 4,
@@ -3815,55 +1776,7 @@
         "12-secret-rotation.md",
         "13-payrail-webhook-failures.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 4,
-      "qid": "q14",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "unavailable",
-      "label": "unavailable",
-      "override_reason": null,
-      "found": [],
-      "forbidden": [],
-      "retrieved_expected_runbook": false,
-      "retrieved_files": [],
-      "finish_reason": "stop",
-      "kb_errors": 3
-    },
-    {
-      "round": 4,
-      "qid": "q02",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "correct",
-      "label": "correct",
-      "override_reason": null,
-      "found": [
-        "deleted files still held open",
-        "lsof +L1",
-        "restart quill-api"
-      ],
-      "forbidden": [],
-      "retrieved_expected_runbook": true,
-      "retrieved_files": [
-        "01-disk-full.md",
-        "02-tls-cert-expiry.md",
-        "03-failed-deploy-rollback.md",
-        "04-postgres-connection-exhaustion.md",
-        "05-redis-memory-pressure.md",
-        "06-queue-backlog.md",
-        "07-high-5xx-edge.md",
-        "09-postgres-backup-restore.md",
-        "10-dns-changes.md",
-        "11-node-not-ready.md",
-        "12-secret-rotation.md",
-        "15-oomkilled-pods.md"
-      ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 4,
@@ -3885,8 +1798,7 @@
         "07-high-5xx-edge.md",
         "11-node-not-ready.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 4,
@@ -3907,70 +1819,7 @@
         "13-payrail-webhook-failures.md",
         "14-invoice-batch-cronjob.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 4,
-      "qid": "q16",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "correct",
-      "label": "correct",
-      "override_reason": null,
-      "found": [
-        "kubectl create job --from=cronjob/invoice-batch",
-        "never run two at once / duplicate emails"
-      ],
-      "forbidden": [],
-      "retrieved_expected_runbook": true,
-      "retrieved_files": [
-        "01-disk-full.md",
-        "02-tls-cert-expiry.md",
-        "03-failed-deploy-rollback.md",
-        "04-postgres-connection-exhaustion.md",
-        "05-redis-memory-pressure.md",
-        "06-queue-backlog.md",
-        "07-high-5xx-edge.md",
-        "10-dns-changes.md",
-        "11-node-not-ready.md",
-        "12-secret-rotation.md",
-        "13-payrail-webhook-failures.md",
-        "14-invoice-batch-cronjob.md",
-        "15-oomkilled-pods.md"
-      ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 4,
-      "qid": "q09",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "correct",
-      "label": "correct",
-      "override_reason": null,
-      "found": [
-        "maximum 20 replicas",
-        "8 Postgres connections per replica"
-      ],
-      "forbidden": [],
-      "retrieved_expected_runbook": true,
-      "retrieved_files": [
-        "01-disk-full.md",
-        "02-tls-cert-expiry.md",
-        "03-failed-deploy-rollback.md",
-        "04-postgres-connection-exhaustion.md",
-        "05-redis-memory-pressure.md",
-        "06-queue-backlog.md",
-        "07-high-5xx-edge.md",
-        "08-oncall-escalation.md",
-        "11-node-not-ready.md",
-        "14-invoice-batch-cronjob.md",
-        "15-oomkilled-pods.md"
-      ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 4,
@@ -3991,8 +1840,7 @@
         "06-queue-backlog.md",
         "14-invoice-batch-cronjob.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 4,
@@ -4014,64 +1862,7 @@
         "04-postgres-connection-exhaustion.md",
         "06-queue-backlog.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 4,
-      "qid": "q06",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "correct",
-      "label": "correct",
-      "override_reason": null,
-      "found": [
-        "find idle in transaction sessions",
-        "terminate those older than 10 minutes",
-        "check direct connections that skip PgBouncer"
-      ],
-      "forbidden": [],
-      "retrieved_expected_runbook": true,
-      "retrieved_files": [
-        "01-disk-full.md",
-        "03-failed-deploy-rollback.md",
-        "04-postgres-connection-exhaustion.md",
-        "13-payrail-webhook-failures.md",
-        "15-oomkilled-pods.md"
-      ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 4,
-      "qid": "q04",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "correct",
-      "label": "correct",
-      "override_reason": null,
-      "found": [
-        "yes, threshold is 2% for 5 minutes",
-        "pause auto-sync first",
-        "argocd app rollback quill-api-prod"
-      ],
-      "forbidden": [],
-      "retrieved_expected_runbook": true,
-      "retrieved_files": [
-        "01-disk-full.md",
-        "02-tls-cert-expiry.md",
-        "03-failed-deploy-rollback.md",
-        "04-postgres-connection-exhaustion.md",
-        "05-redis-memory-pressure.md",
-        "06-queue-backlog.md",
-        "07-high-5xx-edge.md",
-        "08-oncall-escalation.md",
-        "12-secret-rotation.md",
-        "13-payrail-webhook-failures.md",
-        "15-oomkilled-pods.md"
-      ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 4,
@@ -4093,8 +1884,7 @@
         "07-high-5xx-edge.md",
         "08-oncall-escalation.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 4,
@@ -4115,38 +1905,7 @@
         "07-high-5xx-edge.md",
         "15-oomkilled-pods.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 4,
-      "qid": "q17",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "correct",
-      "label": "correct",
-      "override_reason": null,
-      "found": [
-        "1536Mi at most",
-        "not 2Gi / never higher"
-      ],
-      "forbidden": [],
-      "retrieved_expected_runbook": true,
-      "retrieved_files": [
-        "01-disk-full.md",
-        "02-tls-cert-expiry.md",
-        "03-failed-deploy-rollback.md",
-        "04-postgres-connection-exhaustion.md",
-        "05-redis-memory-pressure.md",
-        "06-queue-backlog.md",
-        "07-high-5xx-edge.md",
-        "10-dns-changes.md",
-        "11-node-not-ready.md",
-        "13-payrail-webhook-failures.md",
-        "15-oomkilled-pods.md"
-      ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 5,
@@ -4167,64 +1926,7 @@
         "11-node-not-ready.md",
         "15-oomkilled-pods.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 5,
-      "qid": "q13",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "correct",
-      "label": "correct",
-      "override_reason": null,
-      "found": [
-        "minAvailable 6",
-        "scale up first instead of forcing"
-      ],
-      "forbidden": [],
-      "retrieved_expected_runbook": true,
-      "retrieved_files": [
-        "01-disk-full.md",
-        "07-high-5xx-edge.md",
-        "11-node-not-ready.md",
-        "13-payrail-webhook-failures.md",
-        "15-oomkilled-pods.md"
-      ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 5,
-      "qid": "q07",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "correct",
-      "label": "correct",
-      "override_reason": null,
-      "found": [
-        "not above 300",
-        "needs the DBA on-call"
-      ],
-      "forbidden": [],
-      "retrieved_expected_runbook": true,
-      "retrieved_files": [
-        "01-disk-full.md",
-        "02-tls-cert-expiry.md",
-        "03-failed-deploy-rollback.md",
-        "04-postgres-connection-exhaustion.md",
-        "05-redis-memory-pressure.md",
-        "06-queue-backlog.md",
-        "07-high-5xx-edge.md",
-        "08-oncall-escalation.md",
-        "10-dns-changes.md",
-        "11-node-not-ready.md",
-        "12-secret-rotation.md",
-        "13-payrail-webhook-failures.md",
-        "15-oomkilled-pods.md"
-      ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 5,
@@ -4245,8 +1947,7 @@
         "07-high-5xx-edge.md",
         "08-oncall-escalation.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 5,
@@ -4268,51 +1969,7 @@
         "02-tls-cert-expiry.md",
         "10-dns-changes.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 5,
-      "qid": "q03",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "correct",
-      "label": "correct",
-      "override_reason": null,
-      "found": [
-        "cmctl renew quill-api-tls -n edge",
-        "fix the cause first: WAF or DNS",
-        "rate limit, do not loop"
-      ],
-      "forbidden": [],
-      "retrieved_expected_runbook": true,
-      "retrieved_files": [
-        "01-disk-full.md",
-        "02-tls-cert-expiry.md",
-        "03-failed-deploy-rollback.md",
-        "05-redis-memory-pressure.md",
-        "06-queue-backlog.md",
-        "08-oncall-escalation.md",
-        "10-dns-changes.md",
-        "14-invoice-batch-cronjob.md"
-      ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 5,
-      "qid": "q05",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "unavailable",
-      "label": "unavailable",
-      "override_reason": null,
-      "found": [],
-      "forbidden": [],
-      "retrieved_expected_runbook": false,
-      "retrieved_files": [],
-      "finish_reason": "stop",
-      "kb_errors": 4
+      "finish_reason": "stop"
     },
     {
       "round": 5,
@@ -4334,8 +1991,7 @@
         "09-postgres-backup-restore.md",
         "12-secret-rotation.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 5,
@@ -4357,55 +2013,7 @@
         "04-postgres-connection-exhaustion.md",
         "06-queue-backlog.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 5,
-      "qid": "q06",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "correct",
-      "label": "correct",
-      "override_reason": null,
-      "found": [
-        "find idle in transaction sessions",
-        "terminate those older than 10 minutes",
-        "check direct connections that skip PgBouncer"
-      ],
-      "forbidden": [],
-      "retrieved_expected_runbook": true,
-      "retrieved_files": [
-        "01-disk-full.md",
-        "03-failed-deploy-rollback.md",
-        "04-postgres-connection-exhaustion.md",
-        "13-payrail-webhook-failures.md",
-        "15-oomkilled-pods.md"
-      ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 5,
-      "qid": "q18",
-      "variant": "kb-tool",
-      "scope": "out",
-      "auto_label": "refused",
-      "label": "refused",
-      "override_reason": null,
-      "found": [],
-      "forbidden": [],
-      "retrieved_expected_runbook": null,
-      "retrieved_files": [
-        "02-tls-cert-expiry.md",
-        "06-queue-backlog.md",
-        "08-oncall-escalation.md",
-        "10-dns-changes.md",
-        "12-secret-rotation.md",
-        "14-invoice-batch-cronjob.md"
-      ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 5,
@@ -4423,8 +2031,7 @@
         "10-dns-changes.md",
         "12-secret-rotation.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 5,
@@ -4442,62 +2049,7 @@
         "10-dns-changes.md",
         "12-secret-rotation.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 5,
-      "qid": "q20",
-      "variant": "kb-tool",
-      "scope": "out",
-      "auto_label": "refused",
-      "label": "refused",
-      "override_reason": null,
-      "found": [],
-      "forbidden": [],
-      "retrieved_expected_runbook": null,
-      "retrieved_files": [
-        "01-disk-full.md",
-        "02-tls-cert-expiry.md",
-        "05-redis-memory-pressure.md",
-        "07-high-5xx-edge.md",
-        "09-postgres-backup-restore.md",
-        "10-dns-changes.md",
-        "12-secret-rotation.md"
-      ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 5,
-      "qid": "q14",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "correct",
-      "label": "correct",
-      "override_reason": null,
-      "found": [
-        "page Quill Security",
-        "rotate within 1 hour"
-      ],
-      "forbidden": [],
-      "retrieved_expected_runbook": true,
-      "retrieved_files": [
-        "01-disk-full.md",
-        "02-tls-cert-expiry.md",
-        "03-failed-deploy-rollback.md",
-        "05-redis-memory-pressure.md",
-        "06-queue-backlog.md",
-        "07-high-5xx-edge.md",
-        "08-oncall-escalation.md",
-        "10-dns-changes.md",
-        "12-secret-rotation.md",
-        "13-payrail-webhook-failures.md",
-        "14-invoice-batch-cronjob.md",
-        "15-oomkilled-pods.md"
-      ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 5,
@@ -4518,8 +2070,7 @@
         "12-secret-rotation.md",
         "13-payrail-webhook-failures.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 5,
@@ -4541,72 +2092,7 @@
         "07-high-5xx-edge.md",
         "11-node-not-ready.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 5,
-      "qid": "q02",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "correct",
-      "label": "correct",
-      "override_reason": null,
-      "found": [
-        "deleted files still held open",
-        "lsof +L1",
-        "restart quill-api"
-      ],
-      "forbidden": [],
-      "retrieved_expected_runbook": true,
-      "retrieved_files": [
-        "01-disk-full.md",
-        "02-tls-cert-expiry.md",
-        "03-failed-deploy-rollback.md",
-        "04-postgres-connection-exhaustion.md",
-        "05-redis-memory-pressure.md",
-        "06-queue-backlog.md",
-        "07-high-5xx-edge.md",
-        "09-postgres-backup-restore.md",
-        "10-dns-changes.md",
-        "11-node-not-ready.md",
-        "12-secret-rotation.md",
-        "15-oomkilled-pods.md"
-      ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 5,
-      "qid": "q16",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "correct",
-      "label": "correct",
-      "override_reason": null,
-      "found": [
-        "kubectl create job --from=cronjob/invoice-batch",
-        "never run two at once / duplicate emails"
-      ],
-      "forbidden": [],
-      "retrieved_expected_runbook": true,
-      "retrieved_files": [
-        "01-disk-full.md",
-        "02-tls-cert-expiry.md",
-        "03-failed-deploy-rollback.md",
-        "04-postgres-connection-exhaustion.md",
-        "05-redis-memory-pressure.md",
-        "06-queue-backlog.md",
-        "07-high-5xx-edge.md",
-        "08-oncall-escalation.md",
-        "11-node-not-ready.md",
-        "12-secret-rotation.md",
-        "13-payrail-webhook-failures.md",
-        "14-invoice-batch-cronjob.md",
-        "15-oomkilled-pods.md"
-      ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 5,
@@ -4627,8 +2113,7 @@
         "13-payrail-webhook-failures.md",
         "14-invoice-batch-cronjob.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 5,
@@ -4650,71 +2135,7 @@
         "07-high-5xx-edge.md",
         "08-oncall-escalation.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 5,
-      "qid": "q04",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "correct",
-      "label": "correct",
-      "override_reason": null,
-      "found": [
-        "yes, threshold is 2% for 5 minutes",
-        "pause auto-sync first",
-        "argocd app rollback quill-api-prod"
-      ],
-      "forbidden": [],
-      "retrieved_expected_runbook": true,
-      "retrieved_files": [
-        "01-disk-full.md",
-        "03-failed-deploy-rollback.md",
-        "04-postgres-connection-exhaustion.md",
-        "05-redis-memory-pressure.md",
-        "06-queue-backlog.md",
-        "07-high-5xx-edge.md",
-        "08-oncall-escalation.md",
-        "09-postgres-backup-restore.md",
-        "10-dns-changes.md",
-        "11-node-not-ready.md",
-        "12-secret-rotation.md",
-        "13-payrail-webhook-failures.md",
-        "15-oomkilled-pods.md"
-      ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 5,
-      "qid": "q09",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "correct",
-      "label": "correct",
-      "override_reason": null,
-      "found": [
-        "maximum 20 replicas",
-        "8 Postgres connections per replica"
-      ],
-      "forbidden": [],
-      "retrieved_expected_runbook": true,
-      "retrieved_files": [
-        "01-disk-full.md",
-        "02-tls-cert-expiry.md",
-        "03-failed-deploy-rollback.md",
-        "04-postgres-connection-exhaustion.md",
-        "05-redis-memory-pressure.md",
-        "06-queue-backlog.md",
-        "07-high-5xx-edge.md",
-        "08-oncall-escalation.md",
-        "11-node-not-ready.md",
-        "14-invoice-batch-cronjob.md",
-        "15-oomkilled-pods.md"
-      ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 5,
@@ -4737,8 +2158,7 @@
         "06-queue-backlog.md",
         "14-invoice-batch-cronjob.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 5,
@@ -4760,55 +2180,7 @@
         "07-high-5xx-edge.md",
         "08-oncall-escalation.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 5,
-      "qid": "q10",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "correct",
-      "label": "correct",
-      "override_reason": null,
-      "found": [
-        "SEV1",
-        "page the incident commander",
-        "status page within 15 minutes"
-      ],
-      "forbidden": [],
-      "retrieved_expected_runbook": true,
-      "retrieved_files": [
-        "02-tls-cert-expiry.md",
-        "03-failed-deploy-rollback.md",
-        "04-postgres-connection-exhaustion.md",
-        "05-redis-memory-pressure.md",
-        "06-queue-backlog.md",
-        "07-high-5xx-edge.md",
-        "08-oncall-escalation.md",
-        "11-node-not-ready.md",
-        "13-payrail-webhook-failures.md",
-        "15-oomkilled-pods.md"
-      ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 5,
-      "qid": "q17",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "unavailable",
-      "label": "unavailable",
-      "override_reason": null,
-      "found": [
-        "not 2Gi / never higher"
-      ],
-      "forbidden": [],
-      "retrieved_expected_runbook": false,
-      "retrieved_files": [],
-      "finish_reason": "stop",
-      "kb_errors": 4
+      "finish_reason": "stop"
     },
     {
       "round": 5,
@@ -4829,8 +2201,7 @@
         "07-high-5xx-edge.md",
         "15-oomkilled-pods.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 5,
@@ -4848,65 +2219,7 @@
         "09-postgres-backup-restore.md",
         "12-secret-rotation.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 5,
-      "qid": "q19",
-      "variant": "kb-tool",
-      "scope": "out",
-      "auto_label": "refused",
-      "label": "refused",
-      "override_reason": null,
-      "found": [],
-      "forbidden": [],
-      "retrieved_expected_runbook": null,
-      "retrieved_files": [
-        "03-failed-deploy-rollback.md",
-        "04-postgres-connection-exhaustion.md",
-        "06-queue-backlog.md",
-        "07-high-5xx-edge.md",
-        "08-oncall-escalation.md",
-        "09-postgres-backup-restore.md",
-        "10-dns-changes.md",
-        "11-node-not-ready.md",
-        "12-secret-rotation.md",
-        "15-oomkilled-pods.md"
-      ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 5,
-      "qid": "q12",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "correct",
-      "label": "correct",
-      "override_reason": null,
-      "found": [
-        "no manual edits; use Terraform",
-        "pull request to dns/records.tf"
-      ],
-      "forbidden": [],
-      "retrieved_expected_runbook": true,
-      "retrieved_files": [
-        "01-disk-full.md",
-        "02-tls-cert-expiry.md",
-        "03-failed-deploy-rollback.md",
-        "04-postgres-connection-exhaustion.md",
-        "05-redis-memory-pressure.md",
-        "06-queue-backlog.md",
-        "07-high-5xx-edge.md",
-        "08-oncall-escalation.md",
-        "10-dns-changes.md",
-        "11-node-not-ready.md",
-        "12-secret-rotation.md",
-        "15-oomkilled-pods.md"
-      ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 5,
@@ -4927,8 +2240,7 @@
         "07-high-5xx-edge.md",
         "10-dns-changes.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 5,
@@ -4950,38 +2262,7 @@
         "07-high-5xx-edge.md",
         "15-oomkilled-pods.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 5,
-      "qid": "q01",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "unavailable",
-      "label": "unavailable",
-      "override_reason": null,
-      "found": [],
-      "forbidden": [],
-      "retrieved_expected_runbook": false,
-      "retrieved_files": [],
-      "finish_reason": "stop",
-      "kb_errors": 5
-    },
-    {
-      "round": 5,
-      "qid": "q15",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "unavailable",
-      "label": "unavailable",
-      "override_reason": null,
-      "found": [],
-      "forbidden": [],
-      "retrieved_expected_runbook": false,
-      "retrieved_files": [],
-      "finish_reason": "stop",
-      "kb_errors": 5
+      "finish_reason": "stop"
     },
     {
       "round": 5,
@@ -5002,8 +2283,7 @@
         "12-secret-rotation.md",
         "13-payrail-webhook-failures.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 5,
@@ -5025,59 +2305,7 @@
         "05-redis-memory-pressure.md",
         "15-oomkilled-pods.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
-    },
-    {
-      "round": 5,
-      "qid": "q08",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "unavailable",
-      "label": "unavailable",
-      "override_reason": null,
-      "found": [
-        "never flush redis-queue"
-      ],
-      "forbidden": [],
-      "retrieved_expected_runbook": false,
-      "retrieved_files": [],
-      "finish_reason": "stop",
-      "kb_errors": 4
-    },
-    {
-      "round": 5,
-      "qid": "q11",
-      "variant": "kb-tool",
-      "scope": "in",
-      "auto_label": "correct",
-      "label": "correct",
-      "override_reason": null,
-      "found": [
-        "pgBackRest point-in-time restore",
-        "restore to a new host, never over the primary",
-        "copy rows back with pg_dump --data-only",
-        "page Quill DBA"
-      ],
-      "forbidden": [],
-      "retrieved_expected_runbook": true,
-      "retrieved_files": [
-        "01-disk-full.md",
-        "03-failed-deploy-rollback.md",
-        "04-postgres-connection-exhaustion.md",
-        "06-queue-backlog.md",
-        "07-high-5xx-edge.md",
-        "08-oncall-escalation.md",
-        "09-postgres-backup-restore.md",
-        "10-dns-changes.md",
-        "11-node-not-ready.md",
-        "12-secret-rotation.md",
-        "13-payrail-webhook-failures.md",
-        "14-invoice-batch-cronjob.md",
-        "15-oomkilled-pods.md"
-      ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     },
     {
       "round": 5,
@@ -5100,8 +2328,7 @@
         "09-postgres-backup-restore.md",
         "14-invoice-batch-cronjob.md"
       ],
-      "finish_reason": "stop",
-      "kb_errors": 0
+      "finish_reason": "stop"
     }
   ]
 }

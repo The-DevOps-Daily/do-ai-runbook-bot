@@ -4,8 +4,7 @@
     "chat_output_per_m": 0.5,
     "embedding_per_m": 0.02,
     "opensearch_month": 19.6,
-    "opensearch_hour": 0.02917,
-    "kb_retrieval_tool": 0.0
+    "opensearch_hour": 0.02917
   },
   "days_per_month": 30,
   "variants": {
@@ -23,7 +22,6 @@
         "min": 108,
         "max": 1271
       },
-      "kb_lookups_per_answer_mean": 1,
       "cost_per_question_usd": 0.000499,
       "cost_per_1000_questions_usd": 0.5,
       "levels": {
@@ -49,61 +47,19 @@
           "opensearch_share": 0.396
         }
       }
-    },
-    "kb-tool": {
-      "answers": 67,
-      "prompt_tokens": {
-        "mean": 14160,
-        "median": 16246,
-        "min": 5360,
-        "max": 23584
-      },
-      "completion_tokens": {
-        "mean": 816,
-        "median": 800,
-        "min": 337,
-        "max": 1278
-      },
-      "kb_lookups_per_answer_mean": 1.82,
-      "cost_per_question_usd": 0.001825,
-      "cost_per_1000_questions_usd": 1.82,
-      "levels": {
-        "20 questions a day": {
-          "questions": 600,
-          "model_and_query_tokens": 1.09,
-          "opensearch": 19.6,
-          "total": 20.69,
-          "opensearch_share": 0.947
-        },
-        "200 a day": {
-          "questions": 6000,
-          "model_and_query_tokens": 10.95,
-          "opensearch": 19.6,
-          "total": 30.55,
-          "opensearch_share": 0.642
-        },
-        "2,000 a day": {
-          "questions": 60000,
-          "model_and_query_tokens": 109.5,
-          "opensearch": 19.6,
-          "total": 129.1,
-          "opensearch_share": 0.152
-        }
-      }
     }
   },
   "experiment": {
-    "chat_tokens_in": 2204605,
-    "chat_tokens_out": 196763,
-    "chat_usd": 0.3188,
-    "chat_usd_recorded_usage_only": 0.2289,
-    "chat_usd_estimated_unrecorded": 0.0899,
-    "recheck_requests_estimated": 40,
+    "chat_tokens_in": 220269,
+    "chat_tokens_out": 65833,
+    "chat_usd": 0.0549,
+    "chat_usd_recorded_usage_only": 0.0545,
+    "chat_usd_ask_example": 0.0004,
     "indexing_tokens": 6356,
     "indexing_usd": 0.000127,
     "opensearch_hours": 1.34,
     "opensearch_usd_hours_rounded_up": 0.0583,
     "teardown_verified": true,
-    "total_usd": 0.3772
+    "total_usd": 0.1133
   }
 }

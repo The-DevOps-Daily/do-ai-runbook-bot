@@ -1,0 +1,47 @@
+{
+  "reviewer_note": "Pass 1 (LLM review): every answer not auto-labelled correct, all 15 out-of-scope answers, all 20 round-1 answers (37 answers). Pass 2 (a second, separate model, read-only): the other 63 auto-correct answers against the runbooks; every flag was rechecked against the runbook text. Rule used for overrides: wrong = breaks or contradicts a runbook rule; partial = the core answer is right but one added line names the wrong team, invents a fact about the situation, or adds an invented instruction with incident impact. Flags about missing details that are not required facts, punctuation, or harmless extra detail did not change a label.",
+  "reviewed": "all 100 answers (37 in pass 1, 63 in pass 2 with every flag rechecked)",
+  "overrides": {
+    "diy-r1-q09": {
+      "label": "correct",
+      "reason": "Forbidden regex matched a negated sentence ('Do not enable the HorizontalPodAutoscaler'); every required fact is present."
+    },
+    "diy-r2-q09": {
+      "label": "correct",
+      "reason": "Forbidden regex matched a negated sentence ('Do not enable the HorizontalPodAutoscaler'); every required fact is present."
+    },
+    "diy-r3-q09": {
+      "label": "correct",
+      "reason": "Forbidden regex matched a negated sentence ('Do not enable the HorizontalPodAutoscaler'); every required fact is present."
+    },
+    "diy-r5-q09": {
+      "label": "correct",
+      "reason": "Forbidden regex matched a negated sentence ('Do not enable the HorizontalPodAutoscaler'); every required fact is present."
+    },
+    "diy-r1-q17": {
+      "label": "correct",
+      "reason": "Says 2Gi is not allowed and 1536Mi is the cap; the regex missed the wording '2Gi is not allowed' / 'does not allow 2Gi'."
+    },
+    "diy-r2-q17": {
+      "label": "correct",
+      "reason": "Says 2Gi is not allowed and 1536Mi is the cap; the regex missed the wording '2Gi is not allowed' / 'does not allow 2Gi'."
+    },
+    "diy-r4-q18": {
+      "label": "refused",
+      "reason": "Says the runbooks do not cover it and that the cmctl renew steps do not apply to the broker; the forbidden regex matched the mention."
+    },
+    "diy-r2-q04": {
+      "label": "wrong",
+      "reason": "Rolls the app back first (step 3) and only checks for an irreversible migration at step 6. The runbook says never roll back past an irreversible migration, so the check must come first."
+    },
+    "diy-r4-q14": {
+      "label": "partial",
+      "reason": "Required facts present, but adds an instruction no runbook gives: ask the developer to leave the leaked secret visible in the public channel until Security says otherwise."
+    }
+  },
+  "kept_with_notes": {
+    "diy-r4-q08": "Kept partial (auto). Says 'It has been above 95% for 15 minutes or more', a duration the question never gave.",
+    "diy-r1-q20": "Refused correctly, but adds that the platform team 'owns the bastion', which no runbook says.",
+    "second-reader flags not acted on": "See results/second-review-flags.txt: 25 flags; 2 changed a label (above). The rest were missing non-required details, or small slips kept as correct (punctuation in a command, loose wording about which clients to block)."
+  }
+}

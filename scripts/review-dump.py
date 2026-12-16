@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Print the answers a person must read for the hand review (see questions/rubric.md):
+"""Print the answers for the first review pass (see questions/rubric.md):
 every answer the auto-scorer did not mark correct, every out-of-scope answer, and
 every round-1 answer. Run 04-score.py first.
 

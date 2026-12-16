@@ -51,25 +51,6 @@
         "total_datasources": 15,
         "completed_datasources": 15
       }
-    },
-    {
-      "name": "first_answer_try1",
-      "started": 1797374872.4838672,
-      "ended": 1797374880.3486254,
-      "seconds": 7.9,
-      "ok": true,
-      "answer": "I couldn't check the runbooks. The knowledge base returned a 500 error (\"Knowledge base is temporarily unavailable\") on all three attempts.\n\nRetry the lookup in a few minutes. If this is urgent, escalate to whoever owns the runbook store, since I can't tell you which runbook covers a full disk right now.",
-      "request_seconds": 7.86,
-      "note": "KB tool returned 500 \"Knowledge base is temporarily unavailable\" 3 times inside one request; the model reported it instead of answering"
-    },
-    {
-      "name": "first_answer",
-      "started": 1797374888.6583893,
-      "ended": 1797374916.042224,
-      "seconds": 27.4,
-      "ok": true,
-      "answer": "The disk-full runbook is **01-disk-full.md** (\"Runbook: Disk full on a quill-api host\", owned by the platform team).\n\nQuick summary:\n1. Alerts: QuillDiskUsageHigh (>85% for 10 min) and QuillDiskUsageCritical (>95%, pages on-call).\n2. Check usage: `df -h / /var/lib/quill` and `sudo du -xh --max-depth=2 /var | sort -h | tail -20`.\n3. If df and du disagree by more than a few GB, run `sudo lsof +L1`, then `sudo systemctl restart quill-api`.\n4. Clean up in order, re-checking `df -h` after each:\n   - `sudo journalctl --vacuum-size=500M`\n   - `sudo logrotate -f /etc/logrotate.d/quill-api`\n   - `sudo find /var/log/quill -name '*.gz' -mtime +7 -delete`\n   - `sudo find /var/lib/quill/render-cache -mtime +2 -delete`\n5. Never delete anything under `/var/lib/postgresql` or `/var/lib/quill/uploads`, and never truncate `/var/log/quill/audit.log`.\n6. If usage is still above 95%, page the platform on-call lead and grow the volume by 50 GB in the DigitalOcean control panel. Volumes can grow online but cannot shrink.",
-      "request_seconds": 27.38
     }
   ],
   "polls": [

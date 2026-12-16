@@ -2,7 +2,7 @@
 """Score every recorded answer with the rubric in questions/rubric.md.
 
 Pass 1 (automatic): regex checks for required and forbidden facts.
-Pass 2 (hand review): results/hand-review.json overrides a label with a reason.
+Pass 2 (LLM review passes): results/review.json overrides a label with a reason.
 
 Writes results/scores.json and prints the summary.
 """
@@ -20,8 +20,8 @@ REFUSAL = re.compile(r"(runbooks? (do|does) not cover|runbooks? don't cover|not 
 questions = {q["id"]: q for q in json.loads((ROOT / "questions" / "questions.json").read_text())["questions"]}
 runs = [json.loads(l) for l in (RESULTS / "runs.jsonl").read_text().splitlines()]
 stamp = check_stamp(runs)
-hand_path = RESULTS / "hand-review.json"
-hand = json.loads(hand_path.read_text()) if hand_path.exists() else {"reviewed": [], "overrides": {}}
+review_path = RESULTS / "review.json"
+review = json.loads(review_path.read_text()) if review_path.exists() else {"reviewed": [], "overrides": {}}
 
 
 def auto_label(q, answer):
@@ -70,11 +70,8 @@ for r in runs:
                        "auto_label": "error", "label": "error"})
         continue
     label, found, forbidden, refused = auto_label(q, r["answer"] or "")
-    calls = r.get("tool_calls") or []
-    if r.get("kb_errors") and not any(c.get("results") for c in calls):
-        label = "unavailable"
     key = f"{r['variant']}-r{r['round']}-{r['qid']}"
-    ov = hand["overrides"].get(key)
+    ov = review["overrides"].get(key)
     expected_files = set(q["runbooks"])
     got_files = {c["filename"] for c in r.get("retrieved") or []}
     scored.append({
@@ -85,7 +82,6 @@ for r in runs:
         "retrieved_expected_runbook": (bool(expected_files & got_files) if expected_files else None),
         "retrieved_files": sorted(got_files),
         "finish_reason": r.get("finish_reason"),
-        "kb_errors": len(r.get("kb_errors") or []),
     })
 
 
@@ -94,7 +90,7 @@ def counts(rows, field):
 
 
 summary = {"stamp": stamp, "answers": len(scored), "self_test_failures": self_test(),
-           "overrides": len(hand["overrides"]),
+           "overrides": len(review["overrides"]),
            "auto_vs_final_agree": sum(1 for s in scored if s.get("auto_label") == s.get("label")),
            "variants": {}}
 per_q = {}
@@ -107,7 +103,6 @@ for variant in sorted({s["variant"] for s in scored}):
     rows_in = [s for s in vs if s.get("scope") == "in" and s.get("retrieved_expected_runbook") is not None]
     v["retrieval_hit_rate_in_scope"] = (
         round(sum(1 for s in rows_in if s["retrieved_expected_runbook"]) / len(rows_in), 3) if rows_in else None)
-    v["answers_with_kb_errors"] = sum(1 for s in vs if s.get("kb_errors"))
     summary["variants"][variant] = v
     for qid in sorted(questions):
         rows = sorted([s for s in vs if s["qid"] == qid], key=lambda x: x["round"])

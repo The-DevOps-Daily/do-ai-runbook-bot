@@ -3,8 +3,7 @@
 
 Steps: upload runbooks -> create knowledge base (DigitalOcean also creates an
 OpenSearch database for it) -> wait for indexing -> read DO's own timestamps
-for the database and the indexing job -> first answer through serverless
-inference with the knowledge_base_retrieval tool.
+for the database and the indexing job. Ask the first question with ../ask.py.
 
 An agent on top of the knowledge base was the original plan; agent creation
 returned 403 on our account (results/agent-create-403.json, scripts/08-try-agent.py).
@@ -22,7 +21,6 @@ from lib import (EMBED_MODEL_UUID, PREFIX, REGION, RESULTS, ROOT,
 
 PROJECT_ID = sys.argv[1] if len(sys.argv) > 1 else None
 RUNBOOKS = sorted((ROOT / "runbooks").glob("*.md"))
-INSTRUCTION = (ROOT / "config" / "agent-instruction.txt").read_text().strip()
 OUT = RESULTS / "setup.json"
 POLL = 10
 
@@ -151,31 +149,11 @@ def describe():
     return info, info
 
 
-def first_answer():
-    """One question through serverless inference with the knowledge_base_retrieval tool."""
-    import os
-    key = os.environ.get("MODEL_ACCESS_KEY") or sys.exit("Set MODEL_ACCESS_KEY")
-    st, body, el = http(
-        "POST", "https://inference.do-ai.run/v1/chat/completions",
-        {"model": "anthropic-claude-5.5-haiku",
-         "messages": [{"role": "system", "content": INSTRUCTION},
-                      {"role": "user", "content": "Which runbook covers a full disk?"}],
-         "tools": [{"type": "knowledge_base_retrieval", "knowledge_base_id": state["kb_uuid"]}],
-         "tool_choice": "auto", "max_tokens": 3000},
-        {"Authorization": f"Bearer {key}", "Content-Type": "application/json"}, timeout=180)
-    if st != 200:
-        sys.exit(f"first answer failed: HTTP {st} {str(body)[:300]}")
-    text = body["choices"][0]["message"]["content"]
-    print("  answer:", text[:200].replace("\n", " "))
-    return text, {"answer": text, "request_seconds": round(el, 2)}
-
-
 report["started_at"] = report.get("started_at") or now_iso()
 step("upload_runbooks", upload)
 step("create_knowledge_base", create_kb)
 step("wait_for_indexing", wait_kb)
 step("describe", describe)
-step("first_answer", first_answer)
 report["finished_at"] = now_iso()
 report["database_id"] = state.get("database_id")
 save()

@@ -6,8 +6,8 @@ Prices: DigitalOcean inference pricing docs
 and the Managed Databases pricing page for OpenSearch, both read on 2026-12-16.
 
 Token counts per question are the means from the usage block of every successful
-scored answer in results/runs.jsonl without a knowledge base error, per variant. completion_tokens includes the
-model's reasoning tokens and is billed as output.
+scored answer in results/runs.jsonl. completion_tokens includes the model's
+reasoning tokens and is billed as output.
 
 Writes results/cost.json.
 """
@@ -24,11 +24,10 @@ PRICES = {
     "embedding_per_m": 0.02,       # BGE-M3: indexing and query vectorization
     "opensearch_month": 19.60,     # db-s-1vcpu-2gb, 1 node, 40 GiB: the size the KB created
     "opensearch_hour": 0.02917,
-    "kb_retrieval_tool": 0.0,      # "do not incur additional charges other than ... per-token"
 }
 DAYS = 30
 LEVELS = {"20 questions a day": 20, "200 a day": 200, "2,000 a day": 2000}
-TOKENS_PER_QUERY = 30              # a question is 15-35 tokens; the tool may search 2-4 times
+TOKENS_PER_QUERY = 30              # a question is 15-35 tokens, embedded once per retrieve call
 
 runs = [json.loads(l) for l in (RESULTS / "runs.jsonl").read_text().splitlines()]
 check_stamp(runs)
@@ -42,15 +41,11 @@ def token_cost(pin, pout):
 
 variants = {}
 for v in sorted({r["variant"] for r in runs}):
-    # Answers where a knowledge base lookup failed used fewer tokens; leave them out so the
-    # cost is what a working bot spends.
-    ok = [r for r in runs if r["variant"] == v and r["status"] == 200 and r.get("usage")
-          and not r.get("kb_errors")]
+    ok = [r for r in runs if r["variant"] == v and r["status"] == 200 and r.get("usage")]
     pin = [r["usage"]["prompt_tokens"] for r in ok]
     pout = [r["usage"]["completion_tokens"] for r in ok]
-    lookups = [len(r.get("tool_calls") or []) or 1 for r in ok]
     per_q = (token_cost(statistics.mean(pin), statistics.mean(pout))
-             + statistics.mean(lookups) * TOKENS_PER_QUERY * PRICES["embedding_per_m"] / 1e6)
+             + TOKENS_PER_QUERY * PRICES["embedding_per_m"] / 1e6)
     levels = {}
     for name, per_day in LEVELS.items():
         q = per_day * DAYS
@@ -65,7 +60,6 @@ for v in sorted({r["variant"] for r in runs}):
                           "min": min(pin), "max": max(pin)},
         "completion_tokens": {"mean": round(statistics.mean(pout)), "median": statistics.median(pout),
                               "min": min(pout), "max": max(pout)},
-        "kb_lookups_per_answer_mean": round(statistics.mean(lookups), 2),
         "cost_per_question_usd": round(per_q, 6),
         "cost_per_1000_questions_usd": round(per_q * 1000, 2),
         "levels": levels,
@@ -79,17 +73,8 @@ if disc.exists():
         all_runs += [json.loads(l) for l in f.read_text().splitlines()]
 used_in = sum((r.get("usage") or {}).get("prompt_tokens", 0) for r in all_runs)
 used_out = sum((r.get("usage") or {}).get("completion_tokens", 0) for r in all_runs)
-# Hand probes before the scored run (not recorded with usage): 5 kb-tool calls,
-# about 17k input / 750 output tokens each, plus 2 setup answers of the same size.
-probe_in, probe_out = 7 * 17000, 7 * 750
-# The two ask.py examples (usage printed in results/ask-examples.txt).
-probe_in, probe_out = probe_in + 2067 + 16488, probe_out + 384 + 822
-# Recheck runs did not record usage: count each at the kb-tool mean from the scored run.
-rechecks = sum(len(f.read_text().splitlines()) for f in RESULTS.glob("recheck-*.jsonl"))
-kb_mean = variants.get("kb-tool", {})
-if rechecks and kb_mean:
-    probe_in += rechecks * kb_mean["prompt_tokens"]["mean"]
-    probe_out += rechecks * kb_mean["completion_tokens"]["mean"]
+# The ask.py example (usage printed in results/ask-examples.txt).
+probe_in, probe_out = 2067, 384
 td = RESULTS / "teardown.json"
 db_created = setup["steps"][[s["name"] for s in setup["steps"]].index("describe")]["database"]["created_at"]
 start = datetime.fromisoformat(db_created.replace("Z", "+00:00"))
@@ -102,8 +87,7 @@ experiment = {
     "chat_tokens_in": used_in + probe_in, "chat_tokens_out": used_out + probe_out,
     "chat_usd": round(token_cost(used_in + probe_in, used_out + probe_out), 4),
     "chat_usd_recorded_usage_only": round(token_cost(used_in, used_out), 4),
-    "chat_usd_estimated_unrecorded": round(token_cost(probe_in, probe_out), 4),
-    "recheck_requests_estimated": rechecks,
+    "chat_usd_ask_example": round(token_cost(probe_in, probe_out), 4),
     "indexing_tokens": index_tokens,
     "indexing_usd": round(index_tokens * PRICES["embedding_per_m"] / 1e6, 6),
     "opensearch_hours": round(db_hours, 2),

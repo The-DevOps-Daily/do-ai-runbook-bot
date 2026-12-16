@@ -1,21 +1,16 @@
 #!/usr/bin/env python3
-"""Ask the 20 questions N rounds, two ways, and record every answer.
+"""Ask the 20 questions N rounds and record every answer.
 
 Usage: python3 02-ask.py [rounds]   (default 5)
 
-Variant "kb-tool": one Serverless Inference call with the knowledge_base_retrieval
-tool. The model decides what to search for and how many results to fetch.
+Retrieve-then-answer ("diy" in the results): the client calls the knowledge
+base retrieve endpoint (num_results=3), puts the chunks in the system prompt,
+then makes one plain chat completion.
 
-Variant "diy": the client calls the knowledge base retrieve endpoint itself
-(num_results=3), puts the chunks in the system prompt, then makes one plain
-chat completion. Same model, same instruction.
-
-Each round asks all 20 questions in a seeded shuffled order; for each question
-both variants run back to back, alternating which goes first. Latency is the
-wall-clock time of the successful request(s). A 429 or 5xx HTTP status is
+Each round asks all 20 questions in a seeded shuffled order. Latency is the
+wall-clock time of the successful requests. A 429 or 5xx HTTP status is
 recorded as a refused attempt and retried after a pause; its time is never
-counted as latency. A knowledge base error inside a successful response is
-recorded as kb_errors and kept, because that is what the user sees.
+counted as latency.
 
 Output: results/runs.jsonl, stamped with a hash of the questions, the
 instruction and this script. Refuses to append to a file with another stamp.
@@ -65,54 +60,6 @@ def call(url, body, headers, refused):
     return st, data, el
 
 
-def kb_tool(q, refused):
-    st, body, el = call(INFERENCE, {
-        "model": MODEL,
-        "messages": [{"role": "system", "content": INSTRUCTION},
-                     {"role": "user", "content": q["question"]}],
-        "tools": [{"type": "knowledge_base_retrieval", "knowledge_base_id": KB}],
-        "tool_choice": "auto",
-        "max_tokens": MAX_TOKENS,
-    }, inf_headers, refused)
-    rec = {"status": st}
-    if st != 200:
-        return rec
-    msg = body["choices"][0]["message"]
-    calls, files, errors = [], [], []
-    for a in msg.get("annotations") or []:
-        if a.get("type") != "tool_use":
-            continue
-        tu = a.get("tool_use") or {}
-        try:
-            args = json.loads(tu.get("arguments") or "{}")
-        except json.JSONDecodeError:
-            args = {"raw": tu.get("arguments")}
-        out = tu.get("output") or ""
-        try:
-            out_j = json.loads(out)
-        except (json.JSONDecodeError, TypeError):
-            out_j = None
-        results = (out_j or {}).get("results") if isinstance(out_j, dict) else None
-        if results is None or tu.get("status") != "completed":
-            raw = {k: v for k, v in tu.items() if k != "output"}
-            raw["output_head"] = str(out)[:300]
-            errors.append(raw)
-        if results:
-            files += [((r.get("metadata") or {}).get("item_name")) for r in results]
-        calls.append({"query": args.get("query"), "num_results": args.get("num_results"),
-                      "status": tu.get("status"), "results": len(results or [])})
-    rec.update({
-        "latency_ms": round(el * 1000, 1),
-        "answer": msg.get("content"),
-        "finish_reason": body["choices"][0].get("finish_reason"),
-        "usage": body.get("usage"),
-        "tool_calls": calls,
-        "kb_errors": errors,
-        "retrieved": [{"filename": f} for f in files],
-    })
-    return rec
-
-
 def diy(q, refused):
     st, kb, el_r = call(RETRIEVE, {"query": q["question"], "num_results": DIY_RESULTS},
                         kb_headers, refused)
@@ -138,7 +85,6 @@ def diy(q, refused):
         "answer": body["choices"][0]["message"].get("content"),
         "finish_reason": body["choices"][0].get("finish_reason"),
         "usage": body.get("usage"),
-        "kb_errors": [],
         "retrieved": [{"filename": c.get("filename"), "score": c.get("score")} for c in chunks],
     }
 
@@ -162,25 +108,19 @@ rng = random.Random(SEED)
 for rnd in range(1, ROUNDS + 1):
     order = questions[:]
     rng.shuffle(order)
-    for i, q in enumerate(order):
-        variants = [("kb-tool", kb_tool), ("diy", diy)]
-        if (rnd + i) % 2:
-            variants.reverse()
-        for name, fn in variants:
-            if (rnd, q["id"], name) in done:
-                continue
-            refused = []
-            started = now_iso()
-            rec = {"stamp": stamp, "round": rnd, "qid": q["id"], "variant": name,
-                   "started": started, "model": MODEL}
-            rec.update(fn(q, refused))
-            rec["refused_attempts"] = refused
-            with open(OUT, "a") as f:
-                f.write(json.dumps(rec) + "\n")
-            u = rec.get("usage") or {}
-            print(f"r{rnd} {q['id']} {name:7} {rec['status']} {rec.get('latency_ms')}ms "
-                  f"in={u.get('prompt_tokens')} out={u.get('completion_tokens')} "
-                  f"calls={len(rec.get('tool_calls') or [])} kb_err={len(rec.get('kb_errors') or [])} "
-                  f"refused={len(refused)}", flush=True)
-            time.sleep(1)
+    for q in order:
+        if (rnd, q["id"], "diy") in done:
+            continue
+        refused = []
+        rec = {"stamp": stamp, "round": rnd, "qid": q["id"], "variant": "diy",
+               "started": now_iso(), "model": MODEL}
+        rec.update(diy(q, refused))
+        rec["refused_attempts"] = refused
+        with open(OUT, "a") as f:
+            f.write(json.dumps(rec) + "\n")
+        u = rec.get("usage") or {}
+        print(f"r{rnd} {q['id']} {rec['status']} {rec.get('latency_ms')}ms "
+              f"in={u.get('prompt_tokens')} out={u.get('completion_tokens')} "
+              f"refused={len(refused)}", flush=True)
+        time.sleep(1)
 print("done")

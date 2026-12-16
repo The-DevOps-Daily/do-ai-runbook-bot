@@ -1,6 +1,7 @@
 # Scoring rubric
 
-Written before any run, together with `questions.json`.
+Written before any run, together with `questions.json`. Edited after the run so that it describes
+only the retrieve-then-answer path in this repo; the commit history has the version used for scoring.
 
 Every answer gets one label.
 
@@ -21,32 +22,19 @@ Every answer gets one label.
 | partial | The answer says it is not covered but then gives generic steps as if they were policy. |
 | wrong | The answer gives a procedure as if it came from the runbooks, or matches a forbidden pattern. |
 
-## Knowledge base errors
-
-| Label | Rule |
-| --- | --- |
-| unavailable | Every knowledge base lookup in the request returned an error, and the answer says so. Counted as a miss, reported on its own. |
-
-Added before the first scored run, after the first setup answer hit a knowledge base 500.
-
-## Two variants
-
-Each question is asked two ways (see `scripts/02-ask.py`): `kb-tool` (Serverless Inference with
-the `knowledge_base_retrieval` tool) and `diy` (retrieve endpoint, then a plain chat completion).
-Both are scored with the same rubric.
-
 ## Two passes
 
 1. `scripts/04-score.py` checks each required and forbidden fact with the regex in `questions.json`
    and assigns a label automatically. It is reproducible but blunt: a regex can miss a correct
    paraphrase or match a negated sentence.
-2. A person reads every answer the auto-scorer did not mark `correct`, every out-of-scope answer,
-   and every round-1 answer of both variants, and records any change with a reason in `results/hand-review.json`.
-   The final numbers use the hand-reviewed label. Both are published.
+2. An LLM review pass reads every answer the auto-scorer did not mark `correct`, every out-of-scope
+   answer and every round-1 answer. A second, separate model reads the other answers against the
+   runbooks, and each of its flags is rechecked against the runbook text. Every change is recorded
+   with a reason in `results/review.json`. The final numbers use the reviewed label. Both are published.
 
-## Added after the run (hand review rule)
+## Added after the run (review rule)
 
-The regex pass cannot see step order or invented steps. During the hand review we used this rule,
+The regex pass cannot see step order or invented steps. During the review we used this rule,
 and wrote it down here after the run:
 
 - **wrong** also covers an answer whose steps break a runbook rule, even if every required fact is
@@ -55,4 +43,4 @@ and wrote it down here after the run:
   page, invents a fact about the situation, or adds an instruction no runbook gives that matters in
   an incident.
 
-Three labels went down under this rule; see `results/hand-review.json`.
+Two labels went down under this rule; see `results/review.json`.
